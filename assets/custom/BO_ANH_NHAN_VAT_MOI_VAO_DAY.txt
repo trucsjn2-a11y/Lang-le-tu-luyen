@@ -1,0 +1,1 @@
+Chép ảnh nhân vật tự tạo (.png, .jpg, .webp) vào thư mục này rồi khai báo trong file custom_characters.js ở thư mục gốc.
