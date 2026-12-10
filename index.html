@@ -1,5 +1,18 @@
 <!doctype html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tọa Khán Vân Khởi</title>
+<meta name="description" content="Game mô phỏng tu tiên tông môn: lặng lẽ tu luyện, quan sát nhân duyên và thiên hạ.">
+<meta name="theme-color" content="#0c1118">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Tọa Khán Vân Khởi">
+<link rel="icon" type="image/webp" href="assets/ui/intro_cover.webp">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/ui/intro_cover.webp">
+<link rel="manifest" href="manifest.json">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tọa Khán Vân Khởi">
+<meta property="og:description" content="Lặng lẽ tu luyện, quan sát nhân duyên và thiên hạ.">
+<meta property="og:image" content="assets/ui/intro_cover.webp">
 <style>
 :root{--bg:#0c1118;--panel:#151e29;--panel2:#1b2836;--line:#2b3b4d;--gold:#d9b56d;--cream:#eee6d3;--muted:#9baabd;--red:#d87970;--green:#80bd98;--blue:#85b6d8}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#25384b 0,#0c1118 58%);color:var(--cream);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}button{font:inherit;cursor:pointer} .app{max-width:1440px;margin:auto;padding:22px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:18px}.brand h1{font:700 clamp(25px,4vw,38px)/1.1 Georgia,serif;color:var(--gold);margin:0}.brand p{margin:6px 0 0;color:var(--muted)}.top-actions{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:#202e3d;color:var(--cream);border-radius:10px;padding:9px 13px}.btn:hover{border-color:var(--gold);filter:brightness(1.1)}.btn.gold{background:linear-gradient(135deg,#c49a50,#8c6936);color:#17130c;border:0;font-weight:700}.btn.danger{border-color:#784b4b;color:#ffc1b7}.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:14px}.stat,.panel{background:linear-gradient(145deg,#192431,#121a24);border:1px solid var(--line);border-radius:14px}.stat{padding:12px 14px}.stat small{color:var(--muted);display:block}.stat strong{font-size:21px;color:var(--gold)}.layout{display:grid;grid-template-columns:220px minmax(0,1fr) 290px;gap:14px;align-items:start}.nav{padding:10px;position:sticky;top:12px}.nav button{display:flex;width:100%;text-align:left;gap:10px;align-items:center;padding:12px;border:0;background:transparent;color:var(--muted);border-radius:9px;margin:3px 0}.nav button.active,.nav button:hover{background:#27384a;color:var(--gold)}.nav .hint{font-size:12px;color:var(--muted);padding:14px 10px 6px}.main{min-width:0}.panel{padding:17px;margin-bottom:14px}.panel h2{font:700 21px Georgia,serif;margin:0 0 12px;color:var(--gold)}.panel h3{margin:0 0 7px;font-size:16px}.muted{color:var(--muted)}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.chips{display:flex;gap:6px;flex-wrap:wrap}.chip{font-size:12px;border:1px solid var(--line);border-radius:30px;padding:3px 8px;color:var(--muted)}.chip.good{color:var(--green);border-color:#426d58}.chip.bad{color:#f0a19a;border-color:#754d4a}.chip.gold{color:var(--gold);border-color:#75603b}.case{border:1px solid var(--line);background:#111a24;border-radius:12px;padding:14px;margin:10px 0}.case p{margin:7px 0;color:#c3cddd}.case .actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.case .actions button{font-size:13px;padding:7px 10px}.person{display:flex;align-items:center;gap:11px;padding:11px;border-bottom:1px solid #263442}.person:last-child{border:0}.avatar{width:58px;height:72px;flex:0 0 58px;border-radius:9px;overflow:hidden;display:grid;place-items:center;background:linear-gradient(145deg,#4b6174,#263748);border:1px solid #718093;color:#f0d49a;font:700 17px Georgia}.avatar img{width:100%;height:100%;object-fit:cover;object-position:center 22%;display:block}.person .info{min-width:0;flex:1}.person .info strong{display:block}.person .info small{color:var(--muted)}.meter{height:6px;background:#283543;border-radius:9px;overflow:hidden;margin-top:5px}.meter i{display:block;height:100%;background:var(--green)}.right .panel{padding:14px}.log{font-size:13px;color:#bdc9d8;border-bottom:1px solid #283644;padding:8px 0}.log:last-child{border:0}.empty{text-align:center;padding:30px 10px;color:var(--muted)}.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.mini{padding:12px;background:#111a24;border:1px solid var(--line);border-radius:10px}.mini strong{display:block;color:var(--gold);font-size:18px}.modal-wrap{position:fixed;inset:0;background:#05090dcc;display:none;align-items:center;justify-content:center;padding:16px;z-index:5}.modal-wrap.show{display:flex}.modal{width:min(520px,100%);max-height:90vh;overflow:auto;background:#172330;border:1px solid #66778a;border-radius:16px;padding:20px;box-shadow:0 20px 80px #0009}.modal h2{color:var(--gold);font:700 24px Georgia,serif;margin:0 0 8px}.modal .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#27394a;border:1px solid var(--gold);padding:10px 16px;border-radius:10px;display:none;z-index:8}.toast.show{display:block}.footer{color:#75879b;text-align:center;font-size:12px;padding:8px}
 @media(max-width:1050px){.layout{grid-template-columns:190px minmax(0,1fr)}.right{grid-column:2;display:grid;grid-template-columns:1fr 1fr;gap:10px}.right .panel{margin:0}.stats{grid-template-columns:repeat(3,1fr)}}@media(max-width:680px){.app{padding:12px}.top{align-items:flex-start;flex-direction:column}.stats{grid-template-columns:repeat(2,1fr)}.layout{display:flex;flex-direction:column}.nav{position:static;width:100%;display:flex;overflow:auto;gap:4px;padding:6px}.nav button{width:auto;white-space:nowrap;margin:0;padding:9px 11px}.nav .hint{display:none}.main,.right{width:100%}.right{display:flex;flex-direction:column}.grid2{grid-template-columns:1fr}.panel{padding:13px}}
@@ -348,7 +361,7 @@ html, body {
 </style>
 </head><body class="v1012-boot"><div class="app">
 <header class="top"><div class="brand"><h1>Tọa Khán Vân Khởi</h1><p>Lặng lẽ tu luyện, quan sát nhân duyên và thiên hạ.</p></div><div class="top-actions"><button class="btn" onclick="saveGame()">Lưu game</button><button class="btn" onclick="loadGame()">Tải game</button><button class="btn danger" onclick="resetGame()">Chơi mới</button></div></header>
-<div class="stats" id="stats"></div><div class="layout"><nav class="nav panel"><button class="active" data-tab="overview"><img class="nav-ico" alt="" src="assets/ui/nav_overview.webp"> Tổng quan</button><button data-tab="people"><img class="nav-ico" alt="" src="assets/ui/nav_people.webp"> Nhân sự</button><button data-tab="relations"><img class="nav-ico" alt="" src="assets/ui/nav_relations.webp"> Quan hệ</button><button data-tab="outside"><img class="nav-ico" alt="" src="assets/ui/nav_outside.webp"> Ngoại vụ</button><button data-tab="records"><img class="nav-ico" alt="" src="assets/ui/nav_records.webp"> Sử ký</button><div class="hint">Mỗi lượt thời gian trôi qua, đệ tử tiếp tục tu luyện, lịch luyện, phát sinh cơ duyên và sự kiện. Chưởng môn có thể quan sát hoặc can thiệp.</div></nav><main class="main" id="main"></main><aside class="right"><section class="panel"><h2>⏳ Tiến trình</h2><div class="row"><span class="muted">Thời gian</span><strong id="day">Tháng 1 · Năm 100</strong></div><p class="muted" style="margin:6px 0 12px">Thời gian trôi, quan hệ biến đổi, chuyện mới sẽ phát sinh.</p></section><section class="panel"><h2>📌 Tin gần đây</h2><div id="recent"></div></section></aside></div><div class="footer">Tọa Khán Vân Khởi · Tu luyện, nhân duyên và quan sát thiên hạ</div></div>
+<div class="stats" id="stats"></div><div class="layout"><nav class="nav panel"><button class="active" data-tab="overview"><img class="nav-ico" alt="" src="assets/ui/nav_overview.webp"> Tổng quan</button><button data-tab="people"><img class="nav-ico" alt="" src="assets/ui/nav_people.webp"> Nhân sự</button><button data-tab="relations"><img class="nav-ico" alt="" src="assets/ui/nav_relations.webp"> Quan hệ</button><button data-tab="outside"><img class="nav-ico" alt="" src="assets/ui/nav_outside.webp"> Ngoại vụ</button><button data-tab="records"><img class="nav-ico" alt="" src="assets/ui/nav_records.webp"> Sử ký</button><div class="hint">Mỗi lượt thời gian trôi qua, đệ tử tiếp tục tu luyện, lịch luyện, phát sinh cơ duyên và sự kiện. Chưởng môn có thể quan sát hoặc can thiệp.</div></nav><main class="main" id="main"></main><aside class="right"><section class="panel"><h2>⏳ Tiến trình</h2><div class="row"><span class="muted">Thời gian</span><strong id="day">Tháng 1 · Năm 100</strong></div><p class="muted" style="margin:6px 0 12px">Thời gian trôi, quan hệ biến đổi, chuyện mới sẽ phát sinh.</p></section></aside></div><div class="footer">Tọa Khán Vân Khởi · Tu luyện, nhân duyên và quan sát thiên hạ</div></div>
 <div class="modal-wrap" id="modalWrap" onclick="if(event.target===this)closeModal()"><div class="modal" id="modal"></div></div><div class="toast" id="toast"></div>
 <script>
 const BASE_PEOPLE=[
@@ -396,7 +409,7 @@ function casesView(){let cs=G.cases.filter(c=>c.status==='open');return `<sectio
 function relationsView(){return `<section class="panel"><h2>💞 Mạng lưới quan hệ</h2><p class="muted">Quan hệ có thể chuyển biến theo hành động, lời đồn và các sự kiện phát sinh.</p>${G.relations.map(r=>`<div class="person"><div class="info"><strong>${name(r.a)} ↔ ${name(r.b)}</strong><small>${r.type}</small><div class="meter"><i style="width:${Math.abs(r.value)}%;background:${r.value<0?'var(--red)':'var(--green)'}"></i></div></div><span class="chip ${r.value<0?'bad':'good'}">${r.value>0?'+':''}${r.value}</span></div>`).join('')||'<div class="empty">Chưa ghi nhận quan hệ.</div>'}</section>`}
 function outsideView(){return `<section class="panel"><h2>⚔️ Ngoại vụ và thế lực xung quanh</h2><p class="muted">Tông môn không tồn tại trong chân không. Các thế lực bên ngoài sẽ thử phản ứng của chưởng môn.</p><div class="case"><strong>Huyết Sa Môn</strong><p>Một thế lực lân cận đang tranh chấp linh mạch với tông môn. Hiện chưa công khai khai chiến.</p><div class="chips"><span class="chip bad">Quan hệ: Đối địch</span><span class="chip">Mức uy hiếp: Trung bình</span></div><div class="actions"><button class="btn" onclick="diplomacy('negotiate')">Gửi thư nghị hòa · 20 linh thạch</button><button class="btn" onclick="diplomacy('gift')">Tặng lễ · 35 linh thạch</button><button class="btn danger" onclick="diplomacy('prepare')">Tăng cường phòng bị · 25 linh thạch</button></div></div><div class="case"><strong>Thương hội Vân Du</strong><p>Thương hội đề nghị trao đổi vật tư, có thể giúp tông môn ổn định nguồn cung.</p><div class="actions"><button class="btn" onclick="trade()">Mua 100 lương thực · 12 linh thạch</button><button class="btn gold" onclick="sellFoodForStones()">Bán 100 lương thực · +10 linh thạch</button></div></div></section>`}
 function recordsView(){return `<section class="panel"><h2>📜 Sử ký tông môn</h2>${G.history.map(x=>`<div class="log">${x}</div>`).join('')}</section>`}
-function renderRecent(){$('recent').innerHTML=G.history.slice(0,5).map(x=>`<div class="log">${x}</div>`).join('')}
+function renderRecent(){const el=$('recent');if(!el)return;el.innerHTML=G.history.slice(0,5).map(x=>`<div class="log">${x}</div>`).join('')}
 function setTab(t){G.tab=t;render()}
 document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>setTab(b.dataset.tab)));
 function profile(id){let p=person(id);if(!p)return;const portrait=p.portrait&&window.NPC_PORTRAITS?.[p.portrait];showModal(`${portrait?`<img class="npc-profile-portrait" src="${portrait}" alt="Chân dung ${p.name}">`:''}<h2>${p.name}</h2><p class="muted">${p.role} · ${p.realm}</p><p>${p.bio}</p><div class="grid2"><div class="mini">Tâm trạng<strong>${p.mood}/100</strong></div><div class="mini">Tham vọng<strong>${p.ambition}/100</strong></div><div class="mini">Tính khí<strong>${p.temper}/100</strong></div></div><p class="muted">Đặc điểm: ${p.trait}</p><div class="actions"><button class="btn" onclick="talk(${id})">Đàm đạo</button><button class="btn" onclick="reward(${id})">Ban thưởng · 15 linh thạch</button><button class="btn" onclick="closeModal()">Đóng</button></div>`)}
@@ -1625,12 +1638,12 @@ h1,h2,h3,.brand h1,.panel h2,.panel h3,.modal h2,.profile-name,.map-caption stro
  .nav button{flex:0 0 auto!important;flex-direction:column!important;justify-content:center;gap:2px!important;min-width:70px;height:52px;padding:4px 8px!important;margin:0!important;font-size:12px!important;line-height:1.15;letter-spacing:0!important;text-align:center!important;white-space:nowrap;border-radius:10px}
  .nav-ico{width:26px!important;height:26px!important;flex:0 0 26px!important}
  .nav .hint{display:none!important}
- #dayBar{display:flex;position:fixed;left:8px;right:8px;bottom:calc(72px + env(safe-area-inset-bottom));z-index:4;gap:6px;align-items:center;padding:7px 8px;background:#18232ff5;border:1px solid #8c6936;border-radius:14px;box-shadow:0 6px 22px #000b}
- #dayBar .db-day{flex:0 0 auto;text-align:center;padding:0 8px;line-height:1.1}
- #dayBar .db-day small{display:block;color:var(--muted);font-size:11px}
- #dayBar .db-day b{font-size:21px;color:var(--gold)}
- #dayBar .btn{min-height:44px;padding:8px 10px;font-size:14px;white-space:nowrap}
- #dayBar .btn.gold{flex:1 1 auto}
+ #dayBar{display:flex;flex-direction:column;position:fixed;left:8px;right:8px;bottom:calc(70px + env(safe-area-inset-bottom));z-index:25;gap:5px;padding:7px 9px;background:#141d27f7;border:1px solid #8c6936;border-radius:12px;box-shadow:0 6px 22px #000c;backdrop-filter:blur(6px)}
+ #dayBar .db-top{display:flex;align-items:center;justify-content:space-between;gap:8px;line-height:1.2}
+ #dayBar .db-lbl{color:var(--muted);font-size:12px}
+ #dayBar .db-top b{font-size:13.5px;color:var(--gold);letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #dayBar .db-btns{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;width:100%}
+ #dayBar .btn{min-height:36px;padding:6px 2px;font-size:13px;font-weight:700;text-align:center;white-space:nowrap;border-radius:7px}
  .right>.panel:first-child{display:none}
  .btn{min-height:42px}
  .case .actions button,.social-actions .btn,.lineage-actions .btn,.world-card .actions button{min-height:44px;font-size:14px!important}
@@ -2277,7 +2290,7 @@ window.DLG={line,p:renderLine,cls,version:'9.4'};
  window.reportGo=t=>{closeModal();setTab(t);window.scrollTo({top:0,behavior:'smooth'})};
  // Thanh thao tác qua ngày (hiện trên điện thoại)
  const bar=document.createElement('div');bar.id='dayBar';
- bar.innerHTML='<div class="db-day"><small>Thời gian</small><b id="dbDay">Ng1 · T1 · N1</b></div><button class="btn" onclick="setUnifiedClockSpeed(0)" title="Tạm dừng">⏸</button><button class="btn" onclick="setUnifiedClockSpeed(1)">1x</button><button class="btn" onclick="setUnifiedClockSpeed(2)">2x</button><button class="btn" onclick="setUnifiedClockSpeed(3)">3x</button><button class="btn gold" onclick="setUnifiedClockSpeed(10)">10x</button>';
+ bar.innerHTML='<div class="db-top"><span class="db-lbl">⏳ Thời gian</span><b id="dbDay">Ng1 · T1 · N1</b></div><div class="db-btns"><button class="btn" data-s="0" onclick="setUnifiedClockSpeed(0)" title="Tạm dừng">⏸</button><button class="btn" data-s="1" onclick="setUnifiedClockSpeed(1)">1x</button><button class="btn" data-s="3" onclick="setUnifiedClockSpeed(3)">3x</button><button class="btn" data-s="5" onclick="setUnifiedClockSpeed(5)">5x</button><button class="btn" data-s="10" onclick="setUnifiedClockSpeed(10)">10x</button></div>';
  document.body.appendChild(bar);
  // Nút xem lại sự kiện trong bảng Tiến trình (máy tính)
  const first=document.querySelector('.right .panel button.btn:last-of-type');
@@ -2469,7 +2482,7 @@ window.DLG={line,p:renderLine,cls,version:'9.4'};
   const costs=[...d.querySelectorAll('.actions .btn.gold')].map(x=>+((x.textContent.match(/·\s*(\d+)/)||[])[1])||0);
   let rates2=rates,note2=rt&&rt.lastChild?rt.lastChild.textContent.trim():'';
   if(!rates2.length&&typeof window.GACHA_CANDIDATES==='function'&&typeof window.GACHA_STAR==='function'){
-   const a=window.GACHA_CANDIDATES(),w=window.GACHA_WEIGHTS||{3:50,4:36,5:12,6:2},ts=[3,4,5,6].filter(t=>a.some(c=>window.GACHA_STAR(c)===t)),tot=ts.reduce((x,t)=>x+(w[t]||0),0)||1;
+   const a=window.GACHA_CANDIDATES(),w=(typeof window.__getWeeklyGachaWeights==='function'?window.__getWeeklyGachaWeights():window.GACHA_WEIGHTS)||{3:50,4:36,5:12,6:2},ts=[3,4,5,6].filter(t=>a.some(c=>window.GACHA_STAR(c)===t)),tot=ts.reduce((x,t)=>x+(w[t]||0),0)||1;
    rates2=ts.map(t=>({s:t,n:COL[t].n,p:Math.round((w[t]||0)/tot*1000)/10}));
   }
   if(!note2){const sm=d.querySelector('.v41-odds small');note2=sm?sm.textContent.trim():''}
@@ -4338,26 +4351,60 @@ render();
    return [3,4,5,6].filter(t=>a.some(c=>star(c)===t));
  };
  const oddsText=()=>{
-   const tiers=availableTiers(),w=window.GACHA_WEIGHTS||{3:50,4:36,5:12,6:2};
+   const tiers=availableTiers(),w=getWeeklyWeights();
    if(!tiers.length)return 'Bể thỉnh thức thần trống.';
    const total=tiers.reduce((s,t)=>s+(w[t]||0),0);
    return tiers.map(t=>`★${t}: ${((w[t]||0)/total*100).toFixed(1)}%`).join(' · ');
  };
+ const ensureWeeklyGacha=()=>{
+   const g=G.gacha||(G.gacha={pulls:0,pity:0});
+   const wk=Math.floor(((Number(G.day)||1)-1)/7);
+   if(g.weekIdx!==wk){g.weekIdx=wk;g.weeklyCount=0;}
+   if(!Number.isFinite(g.weeklyCount))g.weeklyCount=0;
+   return g;
+ };
+ const getWeeklyGachaInfo=()=>{
+   const cfg=window.GACHA_CONST||{ONE:130,TEN:1170,PITY:30};
+   const g=ensureWeeklyGacha();
+   const cnt=g.weeklyCount||0;
+   const mult=1+cnt*0.10;
+   const one=Math.round(cfg.ONE*mult);
+   const ten=Math.round(cfg.TEN*mult);
+   const bonusPct=+(cnt*0.5).toFixed(1);
+   const daysToReset=7-(((Number(G.day)||1)-1)%7);
+   return {cnt,mult,one,ten,bonusPct,daysToReset};
+ };
+ const getWeeklyWeights=()=>{
+   const base=window.GACHA_WEIGHTS||{3:50,4:36,5:12,6:2};
+   const {bonusPct}=getWeeklyGachaInfo();
+   const w={3:base[3]||50,4:base[4]||36,5:base[5]||12,6:base[6]||2};
+   if(bonusPct>0){
+     const shift=Math.min(Math.max(0,w[3]-5),bonusPct);
+     w[3]=+(w[3]-shift).toFixed(2);
+     w[5]=+(w[5]+shift*0.8).toFixed(2);
+     w[6]=+(w[6]+shift*0.2).toFixed(2);
+   }
+   return w;
+ };
+ window.__getWeeklyGachaWeights=getWeeklyWeights;
  if(canGacha()){
    const fxPull47=window.gachaPull,fxRecruit47=window.recruit;
    window.recruit=function(){
-     const cfg=window.GACHA_CONST||{ONE:130,TEN:1170,PITY:30},g=G.gacha||{pulls:0,pity:0},a=fullPool(),tiers=availableTiers();
+     const cfg=window.GACHA_CONST||{ONE:130,TEN:1170,PITY:30},g=ensureWeeklyGacha(),a=fullPool(),tiers=availableTiers();
+     const wk=getWeeklyGachaInfo();
      const high=tiers.some(t=>t>=5),four=tiers.some(t=>t>=4),left=Math.max(1,cfg.PITY-(g.pity||0));
      const pity=high?`Bảo hiểm ★5+ sau tối đa ${left} lượt`:'Bảo hiểm chuyển sang bậc cao nhất.';
-     const ten=four?'Lượt thứ 10 bảo đảm ít nhất ★4. Luôn có tỷ lệ trùng thức thần đã có (+chỉ số & +1 cấp tu vi; nếu đã tử nạn sẽ hồi sinh giữ nguyên chỉ số & tu vi).':'';
-     showModal(`<h2>🎴 Thỉnh thức thần</h2><p class="muted">Luôn có tỷ lệ trùng thức thần đã sở hữu: đệ tử còn sống được tăng chỉ số & +1 cấp tu vi; đệ tử đã tử nạn sẽ hồi sinh giữ nguyên chỉ số & tu vi.</p><div class="gc-info"><div><small>Linh thạch</small><b>💠 ${G.stones}</b></div><div><small>Lượt bảo hiểm</small><b>${left}</b></div><div><small>Tổng thức thần</small><b>${a.length}</b></div></div><div class="v41-odds"><b>Tỷ lệ thỉnh thức thần</b><br>${oddsText()}<br><small>${esc(pity)}<br>${esc(ten)}</small></div><div class="actions"><button class="btn gold" onclick="gachaPull(1)">Thỉnh 1 lần · ${cfg.ONE}</button><button class="btn gold" onclick="gachaPull(10)" ${a.length?'':'disabled'}>Thỉnh 10 lần · ${cfg.TEN}</button><button class="btn" onclick="closeModal()">Đóng</button></div>`);
+     const wkNote=`📅 Tuần này đã thỉnh ${wk.cnt} lần: giá +${Math.round((wk.mult-1)*100)}%, cơ hội ★5+ tăng +${wk.bonusPct}% (reset sau ${wk.daysToReset} ngày).`;
+     const ten=four?'Lượt thứ 10 bảo đảm ít nhất ★4.':'';
+     showModal(`<h2>🎴 Thỉnh thức thần</h2><p class="muted">Luôn có tỷ lệ trùng thức thần đã sở hữu: đệ tử còn sống được tăng chỉ số & +1 cấp tu vi; đệ tử đã tử nạn sẽ hồi sinh giữ nguyên chỉ số & tu vi.</p><div class="gc-info"><div><small>Linh thạch</small><b>💠 ${G.stones}</b></div><div><small>Lượt bảo hiểm</small><b>${left}</b></div><div><small>Tổng thức thần</small><b>${a.length}</b></div></div><div class="v41-odds"><b>Tỷ lệ thỉnh thức thần</b><br>${oddsText()}<br><small>${esc(wkNote)}<br>${esc(pity)} ${esc(ten)}</small></div><div class="actions"><button class="btn gold" onclick="gachaPull(1)">Thỉnh 1 lần · ${wk.one}</button><button class="btn gold" onclick="gachaPull(10)" ${a.length?'':'disabled'}>Thỉnh 10 lần · ${wk.ten}</button><button class="btn" onclick="closeModal()">Đóng</button></div>`);
    };
    window.gachaPull=function(n){
-     const cfg=window.GACHA_CONST||{ONE:130,TEN:1170,PITY:30},count=n===10?10:1,cost=count===10?cfg.TEN:cfg.ONE;
-     if((G.stones||0)<cost)return toast('Không đủ linh thạch.');
+     const cfg=window.GACHA_CONST||{ONE:130,TEN:1170,PITY:30},count=n===10?10:1;
+     const wk=getWeeklyGachaInfo(),cost=count===10?wk.ten:wk.one;
+     if((G.stones||0)<cost)return toast(`Không đủ ${cost} linh thạch.`);
      if(!canGacha())return toast('Hệ thống Gacha chưa sẵn sàng.');
      const avail=fullPool();if(!avail.length)return toast('Không có thức thần nào trong bể thỉnh.');
-     const g=G.gacha||(G.gacha={pulls:0,pity:0}),res=[],weights=window.GACHA_WEIGHTS||{3:50,4:36,5:12,6:2};
+     const g=ensureWeeklyGacha(),res=[],weights=getWeeklyWeights();
      for(let i=0;i<count;i++){
        const tiers=[3,4,5,6].filter(t=>avail.some(c=>window.GACHA_STAR(c)===t));
        if(!tiers.length)break;
@@ -4416,6 +4463,7 @@ render();
      }
      if(!res.length)return toast('Không thể thỉnh thức thần lúc này.');
      G.stones-=cost;
+     g.weeklyCount=(g.weeklyCount||0)+1;
      const best=Math.max(...res.map(r=>window.GACHA_STAR(r.c)));
      const nNew=res.filter(r=>r.meta.mode==='new').length;
      const nDup=res.filter(r=>r.meta.mode==='dup').length;
@@ -4726,8 +4774,7 @@ const leavePanel42=()=>{
  ensure42();const pending=G.leaveRequests.filter(x=>x.status==='pending'),away=G.leaveRequests.filter(x=>['approved','overdue'].includes(x.status));
  return `<section class="panel"><div class="section-head"><div><h2>📜 Đơn xin xuất môn</h2><span class="v42-muted">Đệ tử đang ở trong tông môn không thể tự ý rời đi. Mọi chuyến đi đều cần được chưởng môn chuẩn thuận và có hạn trở về.</span></div></div>
  <h3>Đơn chờ phê duyệt (${pending.length})</h3>${pending.map(r=>{const p=byId42(r.personId);return `<div class="v42-card"><b>${esc42(p?.name||'Đệ tử')}</b><p>${esc42(r.reason)}</p><span class="v42-status">Thời hạn sẽ được định khi chuẩn thuận</span><span class="v42-status">Ngày nộp: ${r.requestedDay}</span><div class="v42-actions"><button class="btn gold" onclick="approveLeave42(${r.id})">✓ Chuẩn thuận & cho xuất môn</button><button class="btn" onclick="denyLeave42(${r.id})">Từ chối</button></div></div>`}).join('')||'<p class="v42-muted">Hiện không có đơn xin xuất môn đang chờ.</p>'}
- <h3 style="margin-top:18px">Đệ tử đang ở bên ngoài (${away.length})</h3>${away.map(r=>{const p=byId42(r.personId),left=r.returnDay-(G.day||1);return `<div class="v42-card"><b>${esc42(p?.name||'Đệ tử')}</b><p>${esc42(r.reason)}</p><span class="v42-status">Xuất môn ngày ${r.departureDay}</span><span class="v42-status">Dự kiến về ngày ${r.returnDay}</span><span class="v42-status">Đã đi ${Math.max(0,(G.day||1)-(r.departureDay||G.day||1))} ngày</span><span class="v42-status">${left>=0?'Còn '+left+' ngày':'Quá hạn '+Math.abs(left)+' ngày'}</span>${r.trip42?.started?`<p class="v42-muted">Chuỗi biến cố: ${r.trip42.resolved?'Đã tạm thoát hiểm':'Đang diễn tiến'} · Giai đoạn ${r.trip42.stage}/4</p>`:''}${r.status==='overdue'?'<p class="v42-muted">Đã quá hạn, chưa có tin xác nhận trở về.</p>':''}<div class="v42-actions"><button class="btn" onclick="extendLeave42(${r.id})">Gia hạn</button><button class="btn" onclick="recallLeave42(${r.id})">Triệu hồi</button></div></div>`}).join('')||'<p class="v42-muted">Không có đệ tử nào đang xuất môn.</p>'}</section>
- <section class="panel"><h2>👣 Đệ tử trong sơn môn</h2><p class="v42-muted">Đệ tử có thể tự trình đơn từ hồ sơ cá nhân. Chưởng môn cũng có thể xem lý do và thời hạn trước khi phê duyệt.</p>${living42().filter(p=>p.leaveState?.status!=='away').map(p=>`<div class="person"><div class="info"><strong>${esc42(p.name)}</strong><small>${esc42(p.role)} · ${esc42(p.realm)}</small></div><button class="btn" onclick="requestLeave42(${p.id})">Xin xuất môn</button></div>`).join('')}</section>`;
+ <h3 style="margin-top:18px">Đệ tử đang ở bên ngoài (${away.length})</h3>${away.map(r=>{const p=byId42(r.personId),left=r.returnDay-(G.day||1);return `<div class="v42-card"><b>${esc42(p?.name||'Đệ tử')}</b><p>${esc42(r.reason)}</p><span class="v42-status">Xuất môn ngày ${r.departureDay}</span><span class="v42-status">Dự kiến về ngày ${r.returnDay}</span><span class="v42-status">Đã đi ${Math.max(0,(G.day||1)-(r.departureDay||G.day||1))} ngày</span><span class="v42-status">${left>=0?'Còn '+left+' ngày':'Quá hạn '+Math.abs(left)+' ngày'}</span>${r.trip42?.started?`<p class="v42-muted">Chuỗi biến cố: ${r.trip42.resolved?'Đã tạm thoát hiểm':'Đang diễn tiến'} · Giai đoạn ${r.trip42.stage}/4</p>`:''}${r.status==='overdue'?'<p class="v42-muted">Đã quá hạn, chưa có tin xác nhận trở về.</p>':''}<div class="v42-actions"><button class="btn" onclick="extendLeave42(${r.id})">Gia hạn</button><button class="btn" onclick="recallLeave42(${r.id})">Triệu hồi</button></div></div>`}).join('')||'<p class="v42-muted">Không có đệ tử nào đang xuất môn.</p>'}</section>`;
 };
 // Công khai hàm dựng bảng để bản vá giao diện v8.8 có thể gọi từ tab Nhân sự.
 window.leavePanel42=leavePanel42;
@@ -9301,7 +9348,7 @@ const monthYear=d=>{try{if(window.getMonthYear)return window.getMonthYear(d)}cat
 
 /* ---------- panel (tạo một lần, gắn lại sau mỗi render) ---------- */
 const panel=document.createElement('section');panel.className='panel lw-card';
-panel.innerHTML=`<div class="lw-head"><h2>🗺️ Sơn môn trực tiếp</h2><div class="lw-ctrl"><button class="btn" data-s="0" title="Tạm dừng">⏸</button><button class="btn" data-s="1" title="Chậm">▶</button><button class="btn" data-s="2" title="Nhanh">⏩</button><button class="btn" data-s="3" title="Rất nhanh">⏭</button><span class="chip gold" id="lwDate"></span></div></div>
+panel.innerHTML=`<div class="lw-head"><h2>🗺️ Sơn môn trực tiếp</h2><div class="lw-ctrl"><button class="btn" data-s="0" title="Tạm dừng">⏸</button><button class="btn" data-s="1" title="1x">1×</button><button class="btn" data-s="3" title="Nhanh 3x">3×</button><button class="btn" data-s="5" title="Rất nhanh 5x">5×</button><button class="btn" data-s="10" title="Siêu nhanh 10x">10×</button><span class="chip gold" id="lwDate"></span></div></div>
 <div class="lw-grid"><div class="lw-map" id="lwMap"><img src="${IMG}" alt="Bản đồ tông môn" draggable="false"><div class="lw-tint"></div><div class="lw-fx"></div><div class="lw-dots"></div></div><div class="lw-feedwrap"><div class="lw-feed" id="lwFeed"></div></div></div>
 <div class="lw-note muted">Đệ tử tự đi lại theo tính cách, tâm trạng và quan hệ. Chạy tự động sẽ dừng khi có việc cần chưởng môn định đoạt.</div>`;
 const mapEl=panel.querySelector('#lwMap'),dotsEl=panel.querySelector('.lw-dots'),feedEl=panel.querySelector('#lwFeed'),fxEl=panel.querySelector('.lw-fx'),tintEl=panel.querySelector('.lw-tint');
@@ -9419,7 +9466,7 @@ function drain(){
  const it=st.queue.shift();if(!it){st.dt=0;return}
  const el=document.createElement('div'),k=it.kind||(/chết|qua đời|phản|thù|trọng thương|ghen|cãi|ám sát|nguy/i.test(it.text)?'bad':/đột phá|cơ duyên|thành thân|kết duyên|hôn|sinh|bí cảnh|tỷ võ|lập|thăng/i.test(it.text)?'major':'');
  el.className='lw-line '+k;el.innerHTML=(it.day?`<em>Ngày ${it.day}</em>`:'')+esc(it.text);
- feedEl.prepend(el);while(feedEl.children.length>9)feedEl.lastChild.remove();
+ feedEl.prepend(el);while(feedEl.children.length>50)feedEl.lastChild.remove();
  st.dt=setTimeout(drain,st.queue.length>6?150:420);
 }
 function poll(){
@@ -10613,7 +10660,7 @@ try{window.render()}catch(e){}
     G.clock.minute = Math.max(0, Math.min(59, Math.floor(num(G.clock.minute, 0))));
     G.clock.hour = Math.max(0, Math.min(23, Math.floor(num(G.clock.hour, 6))));
     if(typeof G.clock.paused !== 'boolean') G.clock.paused = false;
-    if(![1,2,3,10].includes(G.clock.rate)) G.clock.rate = 1;
+    if(![1,3,5,10].includes(G.clock.rate)) G.clock.rate = 1;
     return G.clock;
   };
 
@@ -10683,7 +10730,7 @@ try{window.render()}catch(e){}
 
     const stateLabel = document.getElementById('v1038ClockState');
     if(stateLabel){
-      const rateNames = { 1: 'Đang chạy (1p/giây)', 2: 'Đang chạy nhanh (4p/giây)', 3: 'Đang chạy rất nhanh (15p/giây)', 10: 'Siêu nhanh (10x)' };
+      const rateNames = { 1: 'Đang chạy (1p/giây)', 3: 'Đang chạy nhanh (15p/giây)', 5: 'Rất nhanh (5x)', 10: 'Siêu nhanh (10x)' };
       stateLabel.textContent = c.paused ? '⏸ Đã tạm dừng' : (rateNames[c.rate] || 'Đang chạy');
     }
 
@@ -10704,14 +10751,18 @@ try{window.render()}catch(e){}
 
     const pauseBtn = document.getElementById('v1038PauseBtn');
     const r1Btn = document.getElementById('v1038Rate1Btn');
-    const r2Btn = document.getElementById('v1038Rate2Btn');
     const r3Btn = document.getElementById('v1038Rate3Btn');
+    const r5Btn = document.getElementById('v1038Rate5Btn');
     const r10Btn = document.getElementById('v1038Rate10Btn');
     if(pauseBtn) pauseBtn.classList.toggle('active', c.paused);
     if(r1Btn) r1Btn.classList.toggle('active', !c.paused && c.rate === 1);
-    if(r2Btn) r2Btn.classList.toggle('active', !c.paused && c.rate === 2);
     if(r3Btn) r3Btn.classList.toggle('active', !c.paused && c.rate === 3);
+    if(r5Btn) r5Btn.classList.toggle('active', !c.paused && c.rate === 5);
     if(r10Btn) r10Btn.classList.toggle('active', !c.paused && c.rate === 10);
+    const activeSpd = c.paused ? 0 : c.rate;
+    document.querySelectorAll('#dayBar .db-btns button[data-s]').forEach(b => {
+      b.classList.toggle('gold', Number(b.dataset.s) === activeSpd);
+    });
   }
 
   window.setUnifiedClockSpeed = function(speed){
@@ -10721,7 +10772,7 @@ try{window.render()}catch(e){}
       c.paused = true;
     } else {
       c.paused = false;
-      c.rate = [1,2,3,10].includes(speed) ? speed : 1;
+      c.rate = [1,3,5,10].includes(speed) ? speed : 1;
     }
     if(typeof window.__lwSyncSpeed === 'function'){
       window.__lwSyncSpeed(c.paused ? 0 : c.rate);
@@ -10758,8 +10809,8 @@ try{window.render()}catch(e){}
       <div class="v1038-clock-ctrl">
         <button id="v1038PauseBtn" class="btn" onclick="setUnifiedClockSpeed(0)" title="Dừng thời gian">⏸ Dừng</button>
         <button id="v1038Rate1Btn" class="btn" onclick="setUnifiedClockSpeed(1)" title="Chạy bình thường">▶ 1x</button>
-        <button id="v1038Rate2Btn" class="btn" onclick="setUnifiedClockSpeed(2)" title="Chạy nhanh">⏩ 2x</button>
-        <button id="v1038Rate3Btn" class="btn" onclick="setUnifiedClockSpeed(3)" title="Chạy rất nhanh">⏭ 3x</button>
+        <button id="v1038Rate3Btn" class="btn" onclick="setUnifiedClockSpeed(3)" title="Chạy nhanh">⏩ 3x</button>
+        <button id="v1038Rate5Btn" class="btn" onclick="setUnifiedClockSpeed(5)" title="Chạy rất nhanh">⏭ 5x</button>
         <button id="v1038Rate10Btn" class="btn" onclick="setUnifiedClockSpeed(10)" title="Chạy siêu nhanh">⚡ 10x</button>
       </div>
     `;
@@ -10784,7 +10835,7 @@ try{window.render()}catch(e){}
     if(document.querySelector('.modal-wrap.show')) return;
 
     const prevHour = c.hour;
-    const stepMins = c.rate === 10 ? 5 : 1;
+    const stepMins = c.rate === 10 ? 5 : (c.rate === 5 ? 2 : 1);
     let totalMins = c.hour * 60 + c.minute + stepMins;
     const daysPassed = Math.floor(totalMins / 1440);
     totalMins = ((totalMins % 1440) + 1440) % 1440;
@@ -10843,7 +10894,7 @@ try{window.render()}catch(e){}
     try{
       const c = T();
       if(c && !c.paused){
-        delay = c.rate === 10 ? 50 : (c.rate === 3 ? 65 : (c.rate === 2 ? 250 : 1000));
+        delay = (c.rate === 10 || c.rate === 5) ? 50 : (c.rate === 3 ? 65 : 1000);
       } else {
         delay = 400;
       }
@@ -13918,6 +13969,1785 @@ try{if(typeof window.render==='function')window.render();}catch(_){}
 })();
 </script>
 
+
+<style id="v1205-titles-market-style">
+/* ===== Danh Hiệu Giang Hồ ===== */
+.chip.v1205-title-chip{
+  color:#ffe39c;border-color:#b88a3d;
+  background:linear-gradient(135deg,rgba(184,138,61,.26),rgba(110,74,24,.22));
+  font-weight:700;letter-spacing:.01em;
+}
+.v1205-titles-box{
+  margin:12px 0;padding:12px;border:1px solid #7c6238;border-radius:10px;
+  background:linear-gradient(145deg,rgba(48,38,23,.88),rgba(20,24,31,.94));
+}
+.v1205-titles-box h3{margin:0 0 8px;color:#f4d48c;font-size:15px}
+.v1205-title-list{display:flex;flex-wrap:wrap;gap:6px}
+.v1205-title-pill{
+  display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;
+  border:1px solid #a68244;background:rgba(166,130,68,.18);color:#f7e2b0;font-size:12.5px;
+}
+.v1205-title-pill small{color:#cbb992;font-size:11px}
+
+/* ===== Chợ Đen & Phiên Đấu Giá Tu Tiên ===== */
+.v1205-bm-banner{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  padding:13px 15px;margin-bottom:14px;border-radius:11px;
+  border:1px solid #b88a3d;
+  background:linear-gradient(125deg,rgba(62,40,18,.92),rgba(20,24,34,.96) 68%);
+  box-shadow:0 8px 24px rgba(0,0,0,.45), inset 0 0 24px rgba(229,194,123,.12);
+}
+.v1205-bm-banner.closed{
+  border-color:#445264;background:linear-gradient(125deg,rgba(24,31,40,.9),rgba(16,20,27,.95));
+  box-shadow:none;padding:10px 14px;
+}
+.v1205-bm-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0 14px}
+.v1205-bm-card{
+  display:flex;gap:10px;padding:10px;border-radius:10px;
+  border:1px solid #59472e;background:#121923;align-items:flex-start;
+}
+.v1205-bm-card.sold{opacity:.55;filter:grayscale(.5)}
+.v1205-bm-img{
+  width:64px;height:64px;flex:0 0 64px;border-radius:8px;object-fit:cover;
+  border:1px solid #9c7c44;background:#1f2835;
+}
+.v1205-bm-info{min-width:0;flex:1}
+.v1205-bm-info strong{display:block;color:#f4dfa8;font-size:14.5px;line-height:1.25}
+.v1205-bm-info small{display:block;color:#a9b6c5;font-size:12px;margin:2px 0 5px;line-height:1.4}
+.v1205-auction-box{
+  padding:13px;border-radius:11px;border:1px solid #c99a49;
+  background:linear-gradient(145deg,rgba(54,39,20,.92),rgba(18,22,30,.96));
+  margin-bottom:14px;
+}
+.v1205-auction-top{display:flex;gap:12px;align-items:flex-start}
+.v1205-auction-img{
+  width:84px;height:84px;flex:0 0 84px;border-radius:10px;object-fit:cover;
+  border:2px solid #e5c27b;box-shadow:0 0 16px rgba(229,194,123,.35);background:#1f2835;
+}
+.v1205-bid-log{
+  margin:8px 0;padding:7px 9px;border-radius:8px;background:rgba(0,0,0,.32);
+  border:1px dashed #6b5636;font-size:12.5px;color:#e5d8bc;max-height:92px;overflow:auto;
+}
+@media(max-width:640px){
+  .v1205-bm-grid{grid-template-columns:1fr}
+  .v1205-auction-top{flex-direction:row}
+  .v1205-auction-img{width:70px;height:70px;flex-basis:70px}
+}
+</style>
+<script id="v1205-titles-and-blackmarket">
+(()=>{'use strict';
+if(window.__v1205)return;
+window.__v1205=true;
+
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const living=()=>Array.isArray(window.G?.people)?window.G.people.filter(p=>p&&p.alive!==false):[];
+
+/* ============================================================================
+   PHẦN 1: DANH HIỆU & BIỆT DANH GIANG HỒ TỰ ĐỘNG
+   ============================================================================ */
+function realmRank(realm){
+  const list=window.CULTIVATION_REALMS||[];
+  const idx=list.indexOf(String(realm||''));
+  return idx>=0?idx:0;
+}
+
+function evaluateTitles(p){
+  const G=window.G||{};
+  const earned=[];
+  const add=(id,name,desc)=>{ if(!earned.some(x=>x.id===id)) earned.push({id,name,desc}); };
+  const rIdx=realmRank(p.realm);
+  const roleBio=`${p.role||''} ${p.trait||''} ${p.bio||''}`;
+  const intel=Number(p.intelligence)||0;
+  const luck=Number(p.luck)||0;
+  const manuals=(G.sectManuals||[]).filter(m=>m&&String(m.authorId)===String(p.id)).length;
+  const expCount=(G.expHistory||[]).filter(e=>e&&Array.isArray(e.teamNames)&&e.teamNames.includes(p.name)).length;
+  const relGood=(G.relations||[]).filter(r=>(String(r.a)===String(p.id)||String(r.b)===String(p.id))&&Number(r.value)>=60).length;
+  const hasSpouse=(G.marriages||[]).some(m=>String(m.a)===String(p.id)||String(m.b)===String(p.id))||(G.romances||[]).some(r=>(String(r.a)===String(p.id)||String(r.b)===String(p.id))&&Number(r.value)>=75);
+
+  if((Number(p.tribulationWins)||0)>=1||rIdx>=14) add('thunder','⚡ Ngạo Thiên Lôi Tôn','Vượt qua Thiên Kiếp hoặc bước vào cảnh giới Kim Đan trở lên');
+  if(manuals>=1) add('founder','📜 Khai Tông Lập Phái',`Tự sáng tạo ${manuals} bộ công pháp truyền thừa cho tông môn`);
+  if((Number(p.dupCount)||0)>=1||luck>=75) add('destiny','✨ Thiên Mệnh Chi Tử','Cơ duyên nghịch thiên, phúc khí vượt trội');
+  if(intel>=75) add('genius','🧠 Tuyệt Thế Kỳ Tài','Ngộ tính siêu phàm, đọc một hiểu mười');
+  if(expCount>=2) add('wanderer','🧭 Lãng Khách Giang Hồ',`Từng xông pha ${expCount} chuyến lịch luyện khắp thiên hạ`);
+  if(rIdx>=12&&/kiếm|đao/i.test(roleBio)) add('sword','⚔️ Kiếm Tâm Vô Cấu','Kiếm đạo tinh thâm, một kiếm định giang hồ');
+  if(rIdx>=12&&/đan|dược|y tu/i.test(roleBio)) add('alchemy','⚗️ Đan Đạo Tông Sư','Luyện đan xuất thần nhập hóa, hương đan bay mười dặm');
+  if(rIdx>=12&&/trận|phù/i.test(roleBio)) add('array','🔮 Trận Pháp Quỷ Tài','Tinh thông cổ trận cấm chế, biến hóa khôn lường');
+  if(hasSpouse||relGood>=3) add('charm','🌸 Đào Hoa Đệ Nhất','Nhân duyên cực vượng, được đồng môn kính mến');
+  if(((Number(G.day)||1)-(Number(p.joinedDay)||1))>=180) add('pillar','🛡️ Đại Trụ Sơn Môn','Gắn bó lâu năm, là trụ cột vững chắc của tông môn');
+  if(rIdx>=10&&((Number(G.day)||1)-(Number(p.joinedDay)||1))<=120) add('rising','🔥 Tân Tinh Trỗi Dậy','Tu vi tiến như vũ bão, sớm bước vào Trúc Cơ');
+
+  // Lưu lại lịch sử danh hiệu mới đạt được để báo Sử ký
+  if(!Array.isArray(p.titles1205)) p.titles1205=[];
+  const prevIds=new Set(p.titles1205.map(x=>x.id));
+  earned.forEach(t=>{
+    if(!prevIds.has(t.id)){
+      p.titles1205.unshift({...t,day:Number(G.day)||1});
+      if((Number(G.day)||1)>1 && typeof window.log==='function'){
+        window.log(`🏅 ${p.name} vang danh giang hồ, được thế nhân xưng tụng danh hiệu 【${t.name}】!`);
+      }
+    }
+  });
+  return p.titles1205;
+}
+
+function syncAllTitles(){
+  living().forEach(p=>evaluateTitles(p));
+}
+
+// Gắn Danh hiệu chính lên thẻ nhân sự (personCard)
+const prevCard1205=window.personCard;
+if(typeof prevCard1205==='function'){
+  window.personCard=function(p){
+    let out=prevCard1205.apply(this,arguments);
+    if(!p||typeof out!=='string'||out.includes('v1205-title-chip'))return out;
+    const titles=evaluateTitles(p);
+    if(titles.length && out.includes('<div class="chips">')){
+      const top=titles[0];
+      const chip=`<span class="chip v1205-title-chip" title="${esc(top.desc)}">🏅 ${esc(top.name)}</span>`;
+      out=out.replace('<div class="chips">','<div class="chips">'+chip);
+    }
+    return out;
+  };
+}
+
+// Hiển thị toàn bộ Danh hiệu trong Hồ sơ đệ tử (profile)
+const prevProfile1205=window.profile;
+if(typeof prevProfile1205==='function'){
+  window.profile=function(id){
+    prevProfile1205.apply(this,arguments);
+    const p=window.G?.people?.find(x=>x&&String(x.id)===String(id));
+    const modal=document.getElementById('modal');
+    if(!p||!modal)return;
+    modal.querySelector('.v1205-titles-box')?.remove();
+    const titles=evaluateTitles(p);
+    const box=document.createElement('section');
+    box.className='v1205-titles-box';
+    box.innerHTML=`<h3>🏅 Danh hiệu & Biệt danh giang hồ (${titles.length})</h3>`
+      +(titles.length
+        ? `<div class="v1205-title-list">${titles.map(t=>`<span class="v1205-title-pill" title="${esc(t.desc)}"><b>${esc(t.name)}</b> <small>· ${esc(t.desc)}</small></span>`).join('')}</div>`
+        : `<p class="muted" style="margin:0;font-size:13px">Chưa có danh hiệu nổi bật. Khi đột phá, sáng tạo công pháp, độ lôi kiếp hoặc lịch luyện nhiều sẽ tự động mở khóa.</p>`);
+    const hero=modal.querySelector('.profile-hero');
+    if(hero) hero.insertAdjacentElement('afterend',box);
+    else modal.prepend(box);
+  };
+}
+
+/* ============================================================================
+   PHẦN 2: CHỢ ĐEN & PHIÊN ĐẤU GIÁ TU TIÊN (MỞ CUỐI MỖI THÁNG, MỖI LẦN MỖI KHÁC)
+   ============================================================================ */
+const BM_THEMES=[
+  {name:'Quỷ Thị Đêm Sương',host:'Lão Quỷ Thương Nhân',desc:'Họp chợ lúc sương dày dưới chân núi, chuyên bán cổ vật không rõ lai lịch.'},
+  {name:'Thương Hội Vân Du Đặc Phiên',host:'Chấp sự Thương Hội',desc:'Thương đội lớn dừng chân cuối tháng, mang theo kỳ trân dị bảo khắp tứ phương.'},
+  {name:'Phiên Chợ Đan Dược Nam Cương',host:'Dược Đồng Bí Ẩn',desc:'Quy tụ linh thảo, tiên quả và đan dược hiếm khó tìm ở phường thị thường.'},
+  {name:'Hội Cổ Vật Di Tích',host:'Tán Tu Tầm Bảo',desc:'Các tán tu vừa thoát ra từ bí cảnh đem chiến lợi phẩm ra đổi lấy linh thạch.'},
+  {name:'Hắc Thị Dưới Ánh Đèn Lồng',host:'Bà Chủ Quán Trọ Đêm',desc:'Không hỏi xuất thân, chỉ nhận linh thạch; giá cả lên xuống theo tâm trạng.'},
+  {name:'Đại Hội Đấu Giá Thiên Cơ',host:'Chủ Tọa Thiên Cơ Các',desc:'Phiên đấu giá uy tín nhất vùng, nhiều tông môn lân cận cùng tranh đoạt cực phẩm.'}
+];
+const RIVAL_SECTS=['Huyết Sa Môn','Thanh Ngọc Cốc','Thiết Kiếm Sơn Trang','Vạn Bảo Lâu','Bắc Lĩnh Kiếm Các'];
+
+const PRICE_BY_RARITY={'Phàm phẩm':[15,28],'Linh phẩm':[30,50],'Địa phẩm':[55,85],'Thiên phẩm':[95,140],'Tuyệt thế':[145,210]};
+
+function getCatalog(){
+  return Array.isArray(window.RELIC_CATALOG_V1045)&&window.RELIC_CATALOG_V1045.length
+    ? window.RELIC_CATALOG_V1045 : [];
+}
+
+function getMonthIndex(day){ return Math.floor(((Number(day)||1)-1)/30); }
+function getDayOfMonth(day){ return (((Number(day)||1)-1)%30)+1; }
+function isMarketOpenDay(day){ return getDayOfMonth(day)>=25; } // Mở 6 ngày cuối mỗi tháng (Ngày 25–30)
+
+function generateMonthlyMarket(monthIdx){
+  const cat=getCatalog();
+  if(!cat.length)return null;
+  const theme=BM_THEMES[(monthIdx*3 + Math.floor(Math.random()*BM_THEMES.length))%BM_THEMES.length];
+  const shuffled=cat.slice().sort(()=>Math.random()-0.5);
+
+  // 4 món Chợ Đen: 2 món bán bằng Linh thạch, 2 món bán bằng Lương thực
+  const regularPool=shuffled.filter(x=>x.rarity!=='Tuyệt thế');
+  const stalls=(regularPool.length>=4?regularPool:shuffled).slice(0,4).map((item,i)=>{
+    const [lo,hi]=PRICE_BY_RARITY[item.rarity]||[30,60];
+    const baseStone=lo+Math.floor(Math.random()*(hi-lo+1));
+    const currency=(i%2===1)?'food':'stones';
+    const rawPrice=currency==='food'?Math.round(baseStone*6):baseStone;
+    const discount=Math.random()<0.25?Math.round(rawPrice*0.8):rawPrice;
+    return {
+      slot:i+1,
+      itemId:item.id,
+      name:item.name,
+      cat:item.cat,
+      rarity:item.rarity,
+      img:item.img,
+      lore:item.lore,
+      currency,
+      price:discount,
+      isDeal:discount<rawPrice,
+      sold:false
+    };
+  });
+
+  // 1 Cực phẩm Đấu Giá (Thiên phẩm hoặc Tuyệt thế)
+  const usedIds=new Set(stalls.map(s=>s.itemId));
+  const rarePool=shuffled.filter(x=>!usedIds.has(x.id)&&(x.rarity==='Tuyệt thế'||x.rarity==='Thiên phẩm'));
+  const aucItem=(rarePool.length?rarePool[0]:shuffled.find(x=>!usedIds.has(x.id))||shuffled[0]);
+  const startPrice=aucItem.rarity==='Tuyệt thế'?110:75;
+  const rivalMax=startPrice + 45 + Math.floor(Math.random()*95);
+
+  return {
+    monthIdx,
+    theme,
+    stalls,
+    auction:{
+      itemId:aucItem.id,
+      name:aucItem.name,
+      cat:aucItem.cat,
+      rarity:aucItem.rarity,
+      img:aucItem.img,
+      lore:aucItem.lore,
+      currentBid:startPrice,
+      highestBidder:'Chưa có ai',
+      rivalMax,
+      rounds:0,
+      closed:false,
+      wonByPlayer:false,
+      log:[`📣 Giá khởi điểm cho 【${aucItem.name}】 (${aucItem.rarity}) là ${startPrice} linh thạch!`]
+    }
+  };
+}
+
+function ensureMarket(){
+  const G=window.G; if(!G)return null;
+  const mIdx=getMonthIndex(G.day);
+  if(!G.blackMarket1205 || G.blackMarket1205.monthIdx!==mIdx){
+    G.blackMarket1205=generateMonthlyMarket(mIdx);
+    if(isMarketOpenDay(G.day) && G.blackMarket1205 && typeof window.log==='function'){
+      window.log(`🏮 ${G.blackMarket1205.theme.name} đã khai mở cuối tháng! Có 4 bảo vật Chợ Đen & 1 cực phẩm Đấu Giá.`);
+    }
+  }
+  return G.blackMarket1205;
+}
+
+function addItemToVault(item, sourceText){
+  const G=window.G; if(!G)return;
+  if(!Array.isArray(G.sectVault)) G.sectVault=[];
+  G.sectVault.unshift({
+    uid:`bm_${Date.now()}_${Math.random().toString(36).slice(2,6)}`,
+    id:item.itemId||item.id,
+    day:Number(G.day)||1,
+    source:sourceText
+  });
+  // Hiệu ứng cộng thêm thiết thực theo loại bảo vật
+  const al=living();
+  let bonusText='';
+  if(/Đan dược|Tiên quả|Linh thảo/i.test(item.cat)){
+    al.forEach(p=>{ p.mood=Math.min(100,(Number(p.mood)||60)+8); });
+    if(al.length){
+      const lucky=pick(al);
+      lucky.intelligence=Math.min(100,(Number(lucky.intelligence)||40)+2);
+      lucky.luck=Math.min(100,(Number(lucky.luck)||40)+2);
+      bonusText=` Toàn tông +8 tâm trạng; ${lucky.name} +2 Thông minh, +2 May mắn.`;
+    }
+  }else if(/Bí tịch|Cổ đồ/i.test(item.cat)){
+    G.prestige=Math.min(100,(Number(G.prestige)||10)+4);
+    bonusText=' +4 Danh vọng tông môn.';
+  }else{
+    G.prestige=Math.min(100,(Number(G.prestige)||10)+3);
+    G.morale=Math.min(100,(Number(G.morale)||60)+4);
+    bonusText=' +3 Danh vọng, +4 Nhân tâm.';
+  }
+  return bonusText;
+}
+
+window.buyBlackMarket1205=function(slot){
+  const G=window.G; if(!G)return;
+  const bm=ensureMarket(); if(!bm)return;
+  const st=bm.stalls.find(x=>x.slot===slot);
+  if(!st||st.sold)return;
+  const isFood=st.currency==='food';
+  if(isFood){
+    if((Number(G.food)||0)<st.price)return typeof window.toast==='function'&&window.toast(`Không đủ ${st.price} lương thực!`);
+    G.food=(Number(G.food)||0)-st.price;
+  }else{
+    if((Number(G.stones)||0)<st.price)return typeof window.toast==='function'&&window.toast(`Không đủ ${st.price} linh thạch!`);
+    G.stones=(Number(G.stones)||0)-st.price;
+  }
+  st.sold=true;
+  const curLabel=isFood?'lương thực':'linh thạch';
+  const bonus=addItemToVault(st,`${bm.theme.name} · Mua Chợ Đen`);
+  if(typeof window.log==='function'){
+    window.log(`🏮 Mua 【${st.name}】 (${st.rarity}) tại ${bm.theme.name} với giá ${st.price} ${curLabel}.${bonus}`);
+  }
+  if(typeof window.render==='function')window.render();
+  window.openBlackMarket1205();
+  if(typeof window.toast==='function')window.toast(`Đã mua ${st.name}!`);
+};
+
+window.bidAuction1205=function(step){
+  const G=window.G; if(!G)return;
+  const bm=ensureMarket(); if(!bm||!bm.auction||bm.auction.closed)return;
+  const a=bm.auction;
+  const nextBid=a.highestBidder==='Chưa có ai' ? a.currentBid : a.currentBid + (Number(step)||20);
+  if((Number(G.stones)||0)<nextBid){
+    return typeof window.toast==='function'&&window.toast(`Cần ít nhất ${nextBid} linh thạch để ra giá!`);
+  }
+  a.currentBid=nextBid;
+  a.highestBidder='Tông Môn Ta';
+  a.rounds++;
+  a.log.unshift(`🙋 Tông chủ ra giá ${nextBid} linh thạch!`);
+
+  // Đối thủ cân nhắc trả giá lại
+  if(a.currentBid < a.rivalMax && a.rounds < 4 && Math.random() < 0.72){
+    const rival=pick(RIVAL_SECTS);
+    const bump=10+Math.floor(Math.random()*21);
+    const rivalBid=Math.min(a.rivalMax, a.currentBid + bump);
+    if(rivalBid > a.currentBid){
+      a.currentBid=rivalBid;
+      a.highestBidder=rival;
+      a.log.unshift(`🔥 ${rival} hô giá áp đảo: ${rivalBid} linh thạch!`);
+      window.openBlackMarket1205();
+      return;
+    }
+  }
+
+  // Không ai trả cao hơn -> Tông chủ thắng đấu giá!
+  G.stones=(Number(G.stones)||0)-a.currentBid;
+  a.closed=true;
+  a.wonByPlayer=true;
+  const bonus=addItemToVault(a,`${bm.theme.name} · Thắng Đấu Giá (${a.currentBid}💠)`);
+  G.prestige=Math.min(100,(Number(G.prestige)||10)+5);
+  a.log.unshift(`🏆 Búa gõ ba tiếng! Tông chủ thắng đấu giá 【${a.name}】 với ${a.currentBid} linh thạch!`);
+  if(typeof window.log==='function'){
+    window.log(`🏆 Thắng phiên đấu giá ${bm.theme.name}, đoạt được cực phẩm 【${a.name}】 (${a.rarity}) với giá ${a.currentBid} linh thạch (+5 Danh vọng).${bonus}`);
+  }
+  if(typeof window.render==='function')window.render();
+  window.openBlackMarket1205();
+  if(typeof window.toast==='function')window.toast(`Chúc mừng! Đã đấu giá thành công ${a.name}!`);
+};
+
+window.openBlackMarket1205=function(){
+  const G=window.G; if(!G)return;
+  if(!isMarketOpenDay(G.day)){
+    const left=25-getDayOfMonth(G.day);
+    return typeof window.toast==='function'&&window.toast(`Chợ Đen cuối tháng sẽ mở sau ${left} ngày nữa!`);
+  }
+  const bm=ensureMarket(); if(!bm)return;
+  const a=bm.auction;
+  const daysLeft=30-getDayOfMonth(G.day)+1;
+
+  const auctionHtml=`
+    <div class="v1205-auction-box">
+      <div class="row" style="margin-bottom:8px">
+        <strong style="color:#ffd885;font-size:16px">🔨 Phiên Đấu Giá Cực Phẩm</strong>
+        <span class="chip gold">${esc(a.rarity)} · ${esc(a.cat)}</span>
+      </div>
+      <div class="v1205-auction-top">
+        <img class="v1205-auction-img" src="${esc(a.img)}" alt="${esc(a.name)}">
+        <div style="flex:1;min-width:0">
+          <strong style="color:#fff0c4;font-size:16px">${esc(a.name)}</strong>
+          <p class="muted" style="margin:4px 0;font-size:12.5px;line-height:1.45">${esc(a.lore)}</p>
+          <div class="chips">
+            <span class="chip gold">Giá hiện tại: 💠 ${a.currentBid}</span>
+            <span class="chip ${a.highestBidder==='Tông Môn Ta'?'good':''}">Giữ giá: ${esc(a.highestBidder)}</span>
+          </div>
+        </div>
+      </div>
+      <div class="v1205-bid-log">${a.log.slice(0,5).map(l=>`<div>${esc(l)}</div>`).join('')}</div>
+      ${a.closed
+        ? `<div class="chip good" style="display:inline-block">✅ Phiên đấu giá tháng này đã khép lại (${a.wonByPlayer?'Thuộc về Tông Môn Ta':'Đã có chủ'})</div>`
+        : `<div class="actions" style="margin-top:8px">
+            <button class="btn gold" onclick="bidAuction1205(15)">🔨 Ra giá ${a.highestBidder==='Chưa có ai'?a.currentBid:a.currentBid+15} 💠</button>
+            <button class="btn" onclick="bidAuction1205(35)">🔥 Ép giá +35 💠</button>
+          </div>`}
+    </div>`;
+
+  const stallsHtml=`
+    <h3 style="margin:10px 0 6px;color:#efd08f">🕯️ Gian hàng Chợ Đen (Mua ngay · Đổi mới mỗi tháng)</h3>
+    <div class="v1205-bm-grid">
+      ${bm.stalls.map(st=>`
+        <div class="v1205-bm-card ${st.sold?'sold':''}">
+          <img class="v1205-bm-img" src="${esc(st.img)}" alt="${esc(st.name)}">
+          <div class="v1205-bm-info">
+            <strong>${esc(st.name)}</strong>
+            <small>${esc(st.rarity)} · ${esc(st.cat)}${st.isDeal?' · 🔥 Giá hời':''}</small>
+            <small style="color:#c9d3df">${esc(String(st.lore||'').slice(0,85))}${String(st.lore||'').length>85?'…':''}</small>
+            ${st.sold
+              ? `<span class="chip good">Đã mua</span>`
+              : `<button class="btn gold" style="padding:5px 10px;font-size:12.5px;min-height:32px;margin-top:4px" onclick="buyBlackMarket1205(${st.slot})">Mua · ${st.currency==='food'?'🌾':'💠'} ${st.price}</button>`}
+          </div>
+        </div>`).join('')}
+    </div>`;
+
+  if(typeof window.showModal==='function'){
+    window.showModal(`
+      <h2>🏮 ${esc(bm.theme.name)}</h2>
+      <p class="muted" style="margin:0 0 10px">${esc(bm.theme.host)} chủ trì · ${esc(bm.theme.desc)}<br>
+      💠 Linh thạch: <b style="color:#f4d48c">${G.stones}</b> · 🌾 Lương thực: <b style="color:#9cc59e">${G.food}</b> · Còn <b>${daysLeft} ngày</b> đóng phiên.</p>
+      ${auctionHtml}
+      ${stallsHtml}
+      <div class="actions"><button class="btn" onclick="closeModal()">Rời Chợ Đen</button></div>
+    `);
+  }
+};
+
+// Gắn banner Chợ Đen cuối tháng lên đầu màn hình Tổng quan
+const prevOverview1205=window.overview;
+if(typeof prevOverview1205==='function'){
+  window.overview=function(){
+    const out=prevOverview1205.apply(this,arguments);
+    const G=window.G; if(!G)return out;
+    const open=isMarketOpenDay(G.day);
+    let banner='';
+    if(open){
+      const bm=ensureMarket();
+      const left=30-getDayOfMonth(G.day)+1;
+      banner=`<div class="v1205-bm-banner">
+        <div>
+          <strong style="color:#ffd885;font-size:16px">🏮 ${esc(bm?.theme?.name||'Chợ Đen & Đấu Giá Cuối Tháng')} ĐANG MỞ!</strong>
+          <div class="muted" style="font-size:13px">Còn ${left} ngày · Đấu giá cực phẩm 【${esc(bm?.auction?.name||'Bảo vật')}】 & 4 bảo vật Chợ Đen</div>
+        </div>
+        <button class="btn gold" onclick="openBlackMarket1205()">Vào Chợ Đen →</button>
+      </div>`;
+    }else{
+      const wait=25-getDayOfMonth(G.day);
+      banner=`<div class="v1205-bm-banner closed">
+        <div class="muted" style="font-size:13px">🕯️ <b>Chợ Đen & Phiên Đấu Giá Tu Tiên</b> sẽ mở vào cuối tháng (còn <b>${wait} ngày</b>).</div>
+      </div>`;
+    }
+    return banner + out;
+  };
+}
+
+// Tự động cập nhật Danh hiệu & Chợ Đen mỗi khi qua ngày
+const prevAdv1205=window.advance;
+if(typeof prevAdv1205==='function'){
+  window.advance=function(){
+    const r=prevAdv1205.apply(this,arguments);
+    try{
+      syncAllTitles();
+      if(isMarketOpenDay(window.G?.day)) ensureMarket();
+    }catch(_){}
+    return r;
+  };
+}
+
+try{ syncAllTitles(); if(typeof window.render==='function')window.render(); }catch(_){}
+})();
+</script>
+
+
+<style id="v1206-polish-style">
+/* Ảnh nhân vật trong thẻ Đang trên đường lịch luyện */
+.v1206-exp-members{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.v1206-exp-member{
+  display:inline-flex;align-items:center;gap:6px;padding:3px 9px 3px 3px;
+  border-radius:999px;background:rgba(255,255,255,.06);border:1px solid #5d4c32;
+}
+.v1206-exp-member img,.v1206-exp-member span{
+  width:28px;height:28px;border-radius:50%;object-fit:cover;object-position:center 20%;
+  border:1px solid #c9a45c;display:grid;place-items:center;background:#263442;
+  color:#f0d49a;font:700 13px Georgia,serif;flex:0 0 28px;
+}
+.v1206-exp-member b{font-size:13px;color:#f3e2bc;font-weight:600}
+
+/* Sử ký tông môn vắn tắt + ảnh chân dung */
+.v1206-log-row{
+  display:flex;align-items:center;gap:10px;padding:8px 4px;
+  border-bottom:1px solid rgba(118,96,60,.28);
+}
+.v1206-log-row:last-child{border-bottom:0}
+.v1206-log-av{
+  width:38px;height:38px;flex:0 0 38px;border-radius:8px;overflow:hidden;
+  border:1px solid #a0834f;background:#1e2936;display:grid;place-items:center;
+  color:#f0d49a;font-size:16px;
+}
+.v1206-log-av img{width:100%;height:100%;object-fit:cover;object-position:center 20%;display:block}
+.v1206-log-text{min-width:0;flex:1;font-size:13.5px;line-height:1.45;color:#d7e0ea}
+.v1206-log-time{
+  display:inline-block;font-size:11.5px;color:#d9b56d;font-weight:600;
+  margin-right:6px;white-space:nowrap;
+}
+.v36-card{display:none !important}
+</style>
+<script id="v1206-fixes-and-records">
+(()=>{'use strict';
+if(window.__v1206)return;
+window.__v1206=true;
+
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* 1. Sửa triệt để lỗi 3 nhóm tab menu (Ảnh 1) không mở được:
+      - Luôn cho phép bấm vào .v1025-group-head để mở/đóng (event delegation)
+      - Nếu người dùng bấm vào nhóm đang bị collapsed nhưng không có nút nào hiển thị,
+        tự động mở nhóm và đảm bảo các nút con không bị ẩn sai. */
+function fixNavGroups1206(){
+  const nav=document.querySelector('nav.nav');
+  if(!nav)return;
+  nav.querySelectorAll('.v1025-nav-group').forEach(grp=>{
+    const head=grp.querySelector('.v1025-group-head');
+    if(head && !head.dataset.v1206Bound){
+      head.dataset.v1206Bound='1';
+      head.style.cursor='pointer';
+      head.style.userSelect='none';
+      // Gỡ listener cũ bị lỗi bằng cách clone node tiêu đề
+      const fresh=head.cloneNode(true);
+      head.replaceWith(fresh);
+      fresh.addEventListener('click',ev=>{
+        ev.preventDefault();
+        ev.stopPropagation();
+        grp.classList.toggle('collapsed');
+        const body=grp.querySelector('.v1025-group-body');
+        if(body && !grp.classList.contains('collapsed')){
+          body.style.display='block';
+        }else if(body){
+          body.style.display='';
+        }
+        try{
+          const m=JSON.parse(localStorage.getItem('v1025_nav_groups')||'{}')||{};
+          m[grp.dataset.grp]=grp.classList.contains('collapsed');
+          localStorage.setItem('v1025_nav_groups',JSON.stringify(m));
+        }catch(_){}
+      });
+    }
+    const body=grp.querySelector('.v1025-group-body');
+    if(body && !grp.classList.contains('collapsed')){
+      body.style.display='block';
+    }
+  });
+}
+
+/* 2. Sử ký tông môn (Ảnh 4): rút gọn vắn tắt + gắn ảnh chân dung nhân vật */
+function portraitOf1206(p){
+  if(!p)return '';
+  try{if(typeof window.getNPCPortraitV316==='function'){const u=window.getNPCPortraitV316(p);if(u)return u;}}catch(_){}
+  try{if(typeof window.getPortraitV35==='function'){const u=window.getPortraitV35(p);if(u)return u;}}catch(_){}
+  if(p.portrait&&window.NPC_PORTRAITS?.[p.portrait])return window.NPC_PORTRAITS[p.portrait];
+  return '';
+}
+
+function summarizeLogLine(raw){
+  let s=String(raw||'').trim();
+  let timeBadge='';
+  // Tách mốc thời gian [Tháng X · Năm Y] hoặc Ngày X:
+  const m1=s.match(/^(\[[^\]]+\])\s*(.*)$/);
+  if(m1){ timeBadge=m1[1]; s=m1[2]; }
+  else{
+    const m2=s.match(/^(Ngày\s+\d+):\s*(.*)$/);
+    if(m2){ timeBadge=m2[1]; s=m2[2]; }
+  }
+  // Rút gọn phần giải thích dài sau dấu ": "
+  const colonIdx=s.indexOf(': ');
+  if(colonIdx>18 && s.length>95){
+    s=s.slice(0,colonIdx).trim();
+  }
+  // Bỏ bớt câu dài dòng thừa
+  s=s.replace(/vang danh giang hồ,\s*được thế nhân xưng tụng danh hiệu/i,'đạt danh hiệu');
+  s=s.replace(/đến bẩm báo xin phép Tông chủ đi/i,'xin đi');
+  s=s.replace(/Tông chủ cho phép\s+/i,'Duyệt ');
+  if(s.length>110) s=s.slice(0,108).trim()+'…';
+  return {timeBadge, text:s};
+}
+
+function findPersonInText(txt){
+  const people=Array.isArray(window.G?.people)?window.G.people:[];
+  for(const p of people){
+    if(p&&p.name&&txt.includes(p.name))return p;
+  }
+  return null;
+}
+
+const prevRecords1206=window.recordsView;
+if(typeof prevRecords1206==='function'){
+  window.recordsView=function(){
+    const G=window.G||{};
+    const hist=Array.isArray(G.history)?G.history:[];
+    const rows=hist.map(x=>{
+      const p=findPersonInText(String(x||''));
+      const src=portraitOf1206(p);
+      const {timeBadge,text}=summarizeLogLine(x);
+      const av=src
+        ? `<div class="v1206-log-av"><img src="${esc(src)}" alt="${esc(p.name)}" loading="lazy"></div>`
+        : `<div class="v1206-log-av">${p?esc(String(p.name)[0]):'📜'}</div>`;
+      return `<div class="v1206-log-row">${av}<div class="v1206-log-text">${timeBadge?`<span class="v1206-log-time">${esc(timeBadge)}</span>`:''}${esc(text)}</div></div>`;
+    }).join('');
+    return `<section class="panel"><h2>📜 Sử ký tông môn</h2>${rows||'<div class="empty">Chưa có ghi chép nào.</div>'}</section>`;
+  };
+}
+
+const prevRender1206=window.render;
+if(typeof prevRender1206==='function'){
+  window.render=function(){
+    const r=prevRender1206.apply(this,arguments);
+    try{fixNavGroups1206();}catch(_){}
+    return r;
+  };
+}
+
+setTimeout(fixNavGroups1206, 200);
+try{if(typeof window.render==='function')window.render();}catch(_){}
+})();
+</script>
+
+
+<style id="v1207-ui-cleanup-style">
+/* 1. Bảng tin Sơn môn có thanh kéo lên xuống xem tối đa 50 tin cũ */
+.lw-feed{
+  overflow-y:auto !important;
+  overflow-x:hidden !important;
+  overscroll-behavior:contain;
+  scrollbar-width:thin;
+  scrollbar-color:#8c6b3d #0f1721;
+}
+.lw-feed::-webkit-scrollbar{width:6px}
+.lw-feed::-webkit-scrollbar-track{background:#0f1721;border-radius:6px}
+.lw-feed::-webkit-scrollbar-thumb{background:#7d6238;border-radius:6px}
+.lw-feed::-webkit-scrollbar-thumb:hover{background:#c9a45c}
+.lw-feed:after{display:none !important}
+
+/* 2. Loại bỏ thanh Bảo Khố Tông Môn · Hành trang đệ tử ở cuối tab Tổng quan (Ảnh 4) */
+.v1045-ov-bar{display:none !important}
+
+/* 3. Ẩn nút cardDex lẻ trên menu vì đã gộp chung vào Thỉnh thức thần */
+.nav button[data-tab="cardDex"]{display:none !important}
+</style>
+<script id="v1207-ui-cleanup-js">
+(()=>{'use strict';
+if(window.__v1207)return;
+window.__v1207=true;
+
+function cleanupUI1207(){
+  // A. Ẩn các nhóm tab rỗng (không còn nút con nào đang hiển thị) -> dứt điểm lỗi 3 tab bấm không ra gì
+  document.querySelectorAll('nav.nav .v1025-nav-group').forEach(grp=>{
+    const body=grp.querySelector('.v1025-group-body');
+    if(!body){ grp.style.display='none'; return; }
+    const visibleBtns=Array.from(body.querySelectorAll('button[data-tab]')).filter(b=>{
+      const st=window.getComputedStyle(b);
+      return st.display!=='none' && st.visibility!=='hidden';
+    });
+    if(visibleBtns.length===0){
+      grp.style.display='none';
+    }else{
+      grp.style.display='';
+    }
+  });
+
+  // B. Loại bỏ "Động phủ chưởng môn" (Ảnh 2) & "Tin tức gần đây" (Ảnh 3) trên tab Tổng quan
+  if(window.G && window.G.tab==='overview'){
+    const main=document.getElementById('main');
+    if(main){
+      main.querySelectorAll('section.panel').forEach(sec=>{
+        const h2=sec.querySelector('h2');
+        const t=h2?h2.textContent:'';
+        if(/Động phủ chưởng môn|Tin tức gần đây/i.test(t)){
+          sec.remove();
+        }
+      });
+    }
+  }
+}
+
+// C. Gộp nút "📖 Tàng thư · Bộ sưu tập" vào ngay trong modal Thỉnh thức thần
+const prevRecruit1207=window.recruit;
+if(typeof prevRecruit1207==='function'){
+  window.recruit=function(){
+    const r=prevRecruit1207.apply(this,arguments);
+    try{
+      const modal=document.getElementById('modal');
+      const actions=modal&&modal.querySelector('.actions');
+      if(actions && !actions.querySelector('.v1207-dex-btn')){
+        const btn=document.createElement('button');
+        btn.className='btn';
+        btn.classList.add('v1207-dex-btn');
+        btn.textContent='📖 Tàng thư · Bộ sưu tập';
+        btn.onclick=()=>{
+          if(typeof window.closeModal==='function')window.closeModal();
+          if(typeof window.setTab==='function')window.setTab('cardDex');
+        };
+        actions.prepend(btn);
+      }
+    }catch(_){}
+    return r;
+  };
+}
+
+const prevRender1207=window.render;
+if(typeof prevRender1207==='function'){
+  window.render=function(){
+    const r=prevRender1207.apply(this,arguments);
+    try{cleanupUI1207();}catch(_){}
+    return r;
+  };
+}
+
+setTimeout(cleanupUI1207, 150);
+setTimeout(cleanupUI1207, 600);
+try{if(typeof window.render==='function')window.render();}catch(_){}
+})();
+</script>
+
+
+<style id="v1208-style">
+/* Ẩn hoàn toàn Cột mốc Phát triển Sơn Môn */
+.v1025-milestone-list{display:none !important}
+
+/* Giao diện Quan hệ trực quan, dễ hiểu */
+.v1208-rel-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px;margin-top:10px}
+.v1208-rel-card{
+  padding:12px;border-radius:11px;border:1px solid #4d4230;
+  background:linear-gradient(145deg,#18212c,#111720);
+  display:flex;flex-direction:column;gap:8px;
+}
+.v1208-rel-pair{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.v1208-rel-p{display:flex;align-items:center;gap:7px;min-width:0;flex:1}
+.v1208-rel-p.right{flex-direction:row-reverse;text-align:right}
+.v1208-rel-av{
+  width:42px;height:42px;flex:0 0 42px;border-radius:9px;overflow:hidden;
+  border:1px solid #a58a5a;background:#24303e;display:grid;place-items:center;
+  color:#f0d49a;font:700 16px Georgia,serif;cursor:pointer;
+}
+.v1208-rel-av img{width:100%;height:100%;object-fit:cover;object-position:center 20%;display:block}
+.v1208-rel-name{font-weight:700;font-size:13.5px;color:#f3e3bf;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v1208-rel-role{font-size:11px;color:#9aa9ba;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v1208-rel-mid{
+  flex:0 0 auto;text-align:center;padding:3px 9px;border-radius:999px;
+  font-size:11.5px;font-weight:700;border:1px solid;white-space:nowrap;
+}
+.v1208-rel-mid.spouse{color:#ffd58a;border-color:#d4a24c;background:rgba(212,162,76,.18)}
+.v1208-rel-mid.love{color:#ffadc9;border-color:#d4749a;background:rgba(212,116,154,.18)}
+.v1208-rel-mid.close{color:#9ce0b4;border-color:#4f9e6d;background:rgba(79,158,109,.16)}
+.v1208-rel-mid.normal{color:#b7c7d9;border-color:#4b5d73;background:rgba(75,93,115,.16)}
+.v1208-rel-mid.cold{color:#f0a19a;border-color:#8c524d;background:rgba(140,82,77,.16)}
+.v1208-rel-bar{height:6px;border-radius:99px;background:#253240;overflow:hidden}
+.v1208-rel-bar i{display:block;height:100%;border-radius:99px}
+.v1208-rel-note{font-size:12px;color:#aebbc9;line-height:1.4}
+@media(max-width:600px){.v1208-rel-grid{grid-template-columns:1fr}}
+</style>
+<script id="v1208-cleanup-autosave-relations">
+(()=>{'use strict';
+if(window.__v1208)return;
+window.__v1208=true;
+
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const getP=id=>window.G?.people?.find(p=>p&&String(p.id)===String(id));
+const living=()=>Array.isArray(window.G?.people)?window.G.people.filter(p=>p&&p.alive!==false):[];
+const portraitOf=p=>{
+  if(!p)return '';
+  try{if(typeof window.getNPCPortraitV316==='function'){const u=window.getNPCPortraitV316(p);if(u)return u;}}catch(_){}
+  try{if(typeof window.getPortraitV35==='function'){const u=window.getPortraitV35(p);if(u)return u;}}catch(_){}
+  if(p.portrait&&window.NPC_PORTRAITS?.[p.portrait])return window.NPC_PORTRAITS[p.portrait];
+  return '';
+};
+
+/* 1. TỰ ĐỘNG LƯU NGẦM KHI QUA NGÀY */
+let lastSavedDay = Number(window.G?.day)||1;
+function autoSaveSilent(){
+  const G=window.G;
+  if(!G||!Array.isArray(G.people))return;
+  const curDay=Number(G.day)||1;
+  if(curDay===lastSavedDay)return;
+  lastSavedDay=curDay;
+  try{
+    const data=JSON.stringify(G);
+    localStorage.setItem('tmpvong_save',data);
+    localStorage.setItem('tmpvong_save_backup',data);
+  }catch(_){}
+}
+
+const prevAdv1208=window.advance;
+if(typeof prevAdv1208==='function'){
+  window.advance=function(){
+    const r=prevAdv1208.apply(this,arguments);
+    autoSaveSilent();
+    return r;
+  };
+}
+setInterval(autoSaveSilent, 3500);
+
+/* 2. MỞ KHÓA HÔN NHÂN & GIA PHẢ + GIAO DIỆN QUAN HỆ TRỰC QUAN */
+function relBadge(r, aId, bId){
+  const G=window.G||{};
+  const isMarried=(G.marriages||[]).some(m=>(String(m.a)===String(aId)&&String(m.b)===String(bId))||(String(m.a)===String(bId)&&String(m.b)===String(aId)));
+  if(isMarried) return {cls:'spouse', label:'💍 Phu thê', color:'#e5c27b'};
+  const isRom=(G.romances||[]).some(x=>(String(x.a)===String(aId)&&String(x.b)===String(bId))||(String(x.a)===String(bId)&&String(x.b)===String(aId)));
+  if(isRom) return {cls:'love', label:'❤️ Đạo lữ', color:'#e98fb0'};
+  const v=Number(r.value)||0;
+  if(v>=65) return {cls:'close', label:'🌟 Tri kỷ', color:'#7bd39c'};
+  if(v>=30) return {cls:'close', label:'🤝 Thân thiết', color:'#80bd98'};
+  if(v<0) return {cls:'cold', label:'❄️ Lạnh nhạt', color:'#d87970'};
+  return {cls:'normal', label:'🌿 Đồng môn', color:'#85b6d8'};
+}
+
+function buildVisualRelationsPanel(){
+  const G=window.G||{};
+  const rels=(G.relations||[]).filter(r=>getP(r.a)?.alive!==false && getP(r.b)?.alive!==false)
+    .slice().sort((x,y)=>(Number(y.value)||0)-(Number(x.value)||0));
+
+  const cards=rels.map(r=>{
+    const a=getP(r.a), b=getP(r.b);
+    if(!a||!b)return '';
+    const bd=relBadge(r,a.id,b.id);
+    const val=Math.max(-100,Math.min(100,Math.round(Number(r.value)||0)));
+    const pct=Math.max(6,Math.min(100,Math.round((val+100)/2)));
+    const srcA=portraitOf(a), srcB=portraitOf(b);
+    const note=(r.history&&r.history[0]?.text)||r.type||'Đồng môn cùng tu luyện tại sơn môn.';
+    return `<div class="v1208-rel-card">
+      <div class="v1208-rel-pair">
+        <div class="v1208-rel-p">
+          <div class="v1208-rel-av" onclick="profile(${a.id})" title="Xem hồ sơ ${esc(a.name)}">${srcA?`<img src="${esc(srcA)}" alt="">`:esc(a.name[0])}</div>
+          <div style="min-width:0">
+            <div class="v1208-rel-name">${esc(a.name)}</div>
+            <div class="v1208-rel-role">${esc(a.realm||'')}</div>
+          </div>
+        </div>
+        <div class="v1208-rel-mid ${bd.cls}">${bd.label}</div>
+        <div class="v1208-rel-p right">
+          <div class="v1208-rel-av" onclick="profile(${b.id})" title="Xem hồ sơ ${esc(b.name)}">${srcB?`<img src="${esc(srcB)}" alt="">`:esc(b.name[0])}</div>
+          <div style="min-width:0">
+            <div class="v1208-rel-name">${esc(b.name)}</div>
+            <div class="v1208-rel-role">${esc(b.realm||'')}</div>
+          </div>
+        </div>
+      </div>
+      <div class="row" style="font-size:12px">
+        <span class="muted">Độ gắn kết</span>
+        <strong style="color:${bd.color}">${val>0?'+':''}${val}</strong>
+      </div>
+      <div class="v1208-rel-bar"><i style="width:${pct}%;background:${bd.color}"></i></div>
+      <div class="v1208-rel-note">${esc(note)}</div>
+    </div>`;
+  }).join('');
+
+  return `<section class="panel v1208-visual-rel">
+    <div class="section-head">
+      <div>
+        <h2>💞 Quan hệ đồng môn</h2>
+        <span class="muted">Bấm vào ảnh chân dung để xem hồ sơ · Quan hệ tự phát triển qua sinh hoạt & lịch luyện chung</span>
+      </div>
+      <span class="chip gold">${rels.length} mối quan hệ</span>
+    </div>
+    ${cards?`<div class="v1208-rel-grid">${cards}</div>`:'<div class="empty">Các đệ tử đang làm quen với nhau. Hãy để thời gian trôi để nhân duyên nảy nở.</div>'}
+  </section>`;
+}
+
+// Mở khóa & đảm bảo chuyển sub-tab Hôn nhân / Gia phả hoạt động trơn tru
+const prevSetTab1208=window.setTab;
+if(typeof prevSetTab1208==='function'){
+  window.setTab=function(t){
+    if(t==='marriage'||t==='lineage'){
+      if(window.G) window.G.tab=t;
+      if(typeof window.render==='function') window.render();
+      return;
+    }
+    return prevSetTab1208.apply(this,arguments);
+  };
+}
+
+// Cho phép thành hôn dễ hơn: chỉ cần tình cảm/quan hệ >= 40 (tự đồng bộ vào G.romances nếu cần)
+const prevWed1208=window.performMarriage28;
+if(typeof prevWed1208==='function'){
+  window.performMarriage28=function(){
+    const G=window.G;
+    const aId=Number(document.getElementById('wedA28')?.value);
+    const bId=Number(document.getElementById('wedB28')?.value);
+    if(G&&aId&&bId&&aId!==bId){
+      if(!Array.isArray(G.romances))G.romances=[];
+      const hasRom=G.romances.some(r=>(r.a===aId&&r.b===bId)||(r.a===bId&&r.b===aId));
+      if(!hasRom){
+        const rel=(G.relations||[]).find(r=>(r.a===aId&&r.b===bId)||(r.a===bId&&r.b===aId));
+        if(rel && (Number(rel.value)||0)>=40){
+          G.romances.push({a:aId,b:bId,value:Math.max(60,Number(rel.value)||60),status:'Tâm đầu ý hợp'});
+        }
+      }
+    }
+    return prevWed1208.apply(this,arguments);
+  };
+}
+
+/* 3. DỌN DẸP GIAO DIỆN SAU MỖI LẦN RENDER */
+function cleanupAndEnhance1208(){
+  const G=window.G; if(!G)return;
+  const main=document.getElementById('main'); if(!main)return;
+
+  // A. Loại bỏ 3 bảng thừa ở Tổng quan + Cột mốc Phát triển Sơn Môn ở mọi nơi
+  main.querySelectorAll('section.panel').forEach(sec=>{
+    const h2=sec.querySelector('h2');
+    const t=h2?h2.textContent:'';
+    if(/Cột mốc Phát triển Sơn Môn/i.test(t)){
+      sec.remove();
+      return;
+    }
+    if(G.tab==='overview' && /Biên sự lịch luyện|Cơ duyên & Bế quan|Thiên hạ nhân duyên/i.test(t)){
+      sec.remove();
+      return;
+    }
+    // B. Loại bỏ Can thiệp quan hệ & Cặp căng thẳng
+    if(/Can thiệp quan hệ/i.test(t)){
+      sec.remove();
+      return;
+    }
+  });
+
+  // C. Thay thế danh sách quan hệ cũ bằng Giao diện Quan hệ trực quan ở tab Đồng môn / Quan hệ
+  if(G.tab==='relations' || G.tab==='sect'){
+    // Xóa các panel quan hệ cũ để tránh trùng
+    main.querySelectorAll('section.panel').forEach(sec=>{
+      const h2=sec.querySelector('h2');
+      const t=h2?h2.textContent:'';
+      if(/Mạng lưới quan hệ|Can thiệp quan hệ|Quan hệ đồng môn/i.test(t) && !sec.classList.contains('v1208-visual-rel')){
+        sec.remove();
+      }
+    });
+    if(!main.querySelector('.v1208-visual-rel')){
+      const wrap=document.createElement('div');
+      wrap.innerHTML=buildVisualRelationsPanel();
+      const subbar=main.querySelector('.v1102-subbar, .v4-subbar');
+      if(subbar) subbar.insertAdjacentElement('afterend', wrap.firstElementChild);
+      else main.prepend(wrap.firstElementChild);
+    }
+  }
+}
+
+const prevRender1208=window.render;
+if(typeof prevRender1208==='function'){
+  window.render=function(){
+    const r=prevRender1208.apply(this,arguments);
+    try{cleanupAndEnhance1208();}catch(_){}
+    return r;
+  };
+}
+
+try{if(typeof window.render==='function')window.render();}catch(_){}
+})();
+</script>
+
+
+<style id="v1209-multislot-style">
+.v1209-slots{display:grid;gap:10px;margin:12px 0}
+.v1209-slot{
+  padding:12px 13px;border-radius:11px;border:1px solid #5d4c32;
+  background:linear-gradient(145deg,#1a232e,#121821);
+  display:flex;flex-direction:column;gap:8px;
+}
+.v1209-slot.auto{border-color:#4b6a82;background:linear-gradient(145deg,#162433,#101822)}
+.v1209-slot-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.v1209-slot-top strong{color:#f3d794;font-size:15px}
+.v1209-slot-meta{font-size:12.5px;color:#b8c5d4;line-height:1.45}
+.v1209-slot-btns{display:flex;gap:7px;flex-wrap:wrap}
+.v1209-slot-btns .btn{padding:6px 11px;font-size:13px;min-height:36px}
+</style>
+<script id="v1209-multislot-save">
+(()=>{'use strict';
+if(window.__v1209)return;
+window.__v1209=true;
+
+const SLOT_KEYS=['tmpvong_slot_1','tmpvong_slot_2','tmpvong_slot_3'];
+const AUTO_KEY='tmpvong_save';
+const BACKUP_KEY='tmpvong_save_backup';
+
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const validGame=g=>!!g&&typeof g==='object'&&Array.isArray(g.people)&&Array.isArray(g.cases)&&Number.isFinite(Number(g.day));
+
+function readSlot(idx){
+  try{
+    const raw=localStorage.getItem(SLOT_KEYS[idx]);
+    if(!raw)return null;
+    const obj=JSON.parse(raw);
+    const game=obj&&obj.game?obj.game:obj;
+    if(!validGame(game))return null;
+    return {
+      savedAt:obj.savedAt||'',
+      day:Number(game.day)||1,
+      stones:Number(game.stones)||0,
+      people:(game.people||[]).filter(p=>p&&p.alive!==false).length,
+      game
+    };
+  }catch(_){return null;}
+}
+
+function readAuto(){
+  try{
+    const raw=localStorage.getItem(AUTO_KEY)||localStorage.getItem(BACKUP_KEY);
+    if(!raw)return null;
+    const game=JSON.parse(raw);
+    if(!validGame(game))return null;
+    return {
+      day:Number(game.day)||1,
+      stones:Number(game.stones)||0,
+      people:(game.people||[]).filter(p=>p&&p.alive!==false).length,
+      game
+    };
+  }catch(_){return null;}
+}
+
+function fmtDate(iso){
+  if(!iso)return '';
+  try{
+    const d=new Date(iso);
+    return d.toLocaleString('vi-VN',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'});
+  }catch(_){return '';}
+}
+
+function applyLoadedGame(game, label){
+  window.G=game;
+  try{
+    const snap=JSON.stringify(game);
+    localStorage.setItem(AUTO_KEY,snap);
+    localStorage.setItem(BACKUP_KEY,snap);
+  }catch(_){}
+  if(typeof window.closeModal==='function')window.closeModal();
+  if(typeof window.render==='function')window.render();
+  if(typeof window.toast==='function')window.toast(`Đã tải ${label} thành công!`);
+}
+
+window.saveToSlot1209=function(idx){
+  const G=window.G;
+  if(!validGame(G))return typeof window.toast==='function'&&window.toast('Dữ liệu game không hợp lệ.');
+  const cur=readSlot(idx);
+  if(cur && !confirm(`Ô lưu ${idx+1} đang có dữ liệu (Ngày ${cur.day}). Ghi đè lên ô này?`))return;
+  try{
+    const payload={
+      savedAt:new Date().toISOString(),
+      game:G
+    };
+    localStorage.setItem(SLOT_KEYS[idx],JSON.stringify(payload));
+    // Đồng bộ luôn bản tự động lưu
+    const snap=JSON.stringify(G);
+    localStorage.setItem(AUTO_KEY,snap);
+    localStorage.setItem(BACKUP_KEY,snap);
+    if(typeof window.toast==='function')window.toast(`Đã lưu vào Ô lưu ${idx+1}!`);
+    window.openSaveSlots1209('save');
+  }catch(e){
+    if(typeof window.toast==='function')window.toast('Không thể lưu (bộ nhớ trình duyệt đầy). Hãy dùng Xuất tệp lưu.');
+  }
+};
+
+window.loadFromSlot1209=function(idx){
+  const cur=readSlot(idx);
+  if(!cur)return typeof window.toast==='function'&&window.toast(`Ô lưu ${idx+1} đang trống.`);
+  applyLoadedGame(cur.game,`Ô lưu ${idx+1}`);
+};
+
+window.deleteSlot1209=function(idx){
+  const cur=readSlot(idx);
+  if(!cur)return;
+  if(!confirm(`Xóa dữ liệu ở Ô lưu ${idx+1} (Ngày ${cur.day})?`))return;
+  try{localStorage.removeItem(SLOT_KEYS[idx]);}catch(_){}
+  if(typeof window.toast==='function')window.toast(`Đã xóa Ô lưu ${idx+1}.`);
+  window.openSaveSlots1209('save');
+};
+
+window.loadAutoSave1209=function(){
+  const a=readAuto();
+  if(!a)return typeof window.toast==='function'&&window.toast('Chưa có bản tự động lưu.');
+  applyLoadedGame(a.game,'Bản tự động lưu');
+};
+
+window.openSaveSlots1209=function(mode){
+  const auto=readAuto();
+  const autoHtml=`
+    <div class="v1209-slot auto">
+      <div class="v1209-slot-top">
+        <strong>🔄 Tự động lưu (Auto-save)</strong>
+        <span class="chip">${auto?`Ngày ${auto.day}`:'Trống'}</span>
+      </div>
+      <div class="v1209-slot-meta">${auto?`👥 ${auto.people} đệ tử · 💠 ${auto.stones} linh thạch · Tự động cập nhật mỗi khi qua ngày`:'Chưa có bản tự động lưu.'}</div>
+      <div class="v1209-slot-btns">
+        <button class="btn" onclick="loadAutoSave1209()" ${auto?'':'disabled'}>📂 Tải bản tự động</button>
+      </div>
+    </div>`;
+
+  const slotsHtml=[0,1,2].map(i=>{
+    const s=readSlot(i);
+    return `
+      <div class="v1209-slot">
+        <div class="v1209-slot-top">
+          <strong>💾 Ô lưu ${i+1}</strong>
+          <span class="chip ${s?'gold':''}">${s?`Ngày ${s.day}${s.savedAt?' · '+fmtDate(s.savedAt):''}`:'Trống'}</span>
+        </div>
+        <div class="v1209-slot-meta">${s?`👥 ${s.people} đệ tử · 💠 ${s.stones} linh thạch`:'Chưa có dữ liệu lưu ở ô này.'}</div>
+        <div class="v1209-slot-btns">
+          <button class="btn gold" onclick="saveToSlot1209(${i})">💾 Lưu vào ô ${i+1}</button>
+          <button class="btn" onclick="loadFromSlot1209(${i})" ${s?'':'disabled'}>📂 Tải</button>
+          ${s?`<button class="btn danger" onclick="deleteSlot1209(${i})">🗑️ Xóa</button>`:''}
+        </div>
+      </div>`;
+  }).join('');
+
+  if(typeof window.showModal==='function'){
+    window.showModal(`
+      <h2>${mode==='load'?'📂 Tải tiến trình (3 Ô lưu)':'💾 Quản lý lưu game (3 Ô lưu)'}</h2>
+      <p class="muted" style="margin:0 0 8px">Bạn có thể lưu tối đa 3 hành trình riêng biệt trên thiết bị này, kèm 1 bản tự động lưu.</p>
+      <div class="v1209-slots">
+        ${slotsHtml}
+        ${autoHtml}
+      </div>
+      <div class="actions">
+        <button class="btn" onclick="exportSaveV3()">⬇ Xuất tệp lưu</button>
+        <button class="btn" onclick="importSaveV3()">⬆ Nhập tệp lưu</button>
+        <button class="btn" onclick="closeModal()">Đóng</button>
+      </div>
+    `);
+  }
+};
+
+// Bảo vệ save-load-v3-autoload: chỉ mở bảng 3 ô lưu sau khi game đã khởi động xong
+const prevSave1209=window.saveGame;
+const prevLoad1209=window.loadGame;
+let ready1209=false;
+setTimeout(()=>{ready1209=true;},400);
+
+window.saveGame=function(){
+  if(!ready1209 && typeof prevSave1209==='function')return prevSave1209.apply(this,arguments);
+  window.openSaveSlots1209('save');
+};
+window.loadGame=function(){
+  if(!ready1209 && typeof prevLoad1209==='function')return prevLoad1209.apply(this,arguments);
+  window.openSaveSlots1209('load');
+};
+})();
+</script>
+
+
+<style id="v1210-depth-style">
+.v1210-subbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.v1210-subbar .btn{border-radius:999px;padding:8px 15px;font-size:13.5px}
+.v1210-subbar .btn.active{background:linear-gradient(135deg,#f1d58e,#b8873f);color:#1f160a;border-color:#f6e2ae;font-weight:700}
+.v1210-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin-top:10px}
+.v1210-card{
+  padding:13px;border-radius:11px;border:1px solid #59472e;
+  background:linear-gradient(145deg,#1b2430,#111720);
+  display:flex;flex-direction:column;gap:7px;
+}
+.v1210-card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.v1210-card-head strong{color:#f3d896;font-size:15.5px}
+.v1210-card p{margin:0;font-size:13px;color:#c3cedb;line-height:1.45}
+.v1210-cost{font-size:12.5px;color:#d9c8a3}
+.v1210-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:4px}
+.v1210-row select{flex:1;min-width:140px;background:#101923;color:var(--cream);border:1px solid var(--line);border-radius:8px;padding:7px 9px;font-size:13px}
+.v1210-trib-box{
+  padding:12px;border-radius:10px;border:1px solid #7d6238;
+  background:radial-gradient(ellipse at 50% 0%,rgba(133,182,216,.18),rgba(14,19,27,.95));
+  margin:10px 0;
+}
+.v1210-trib-opt{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:9px 11px;margin:7px 0;border-radius:9px;border:1px solid #3c4d60;
+  background:#121b26;cursor:pointer;
+}
+.v1210-trib-opt.on{border-color:#e5c27b;background:#262116}
+.v1210-trib-opt small{display:block;color:#a7b6c7;font-size:12px}
+.v1210-bolt-log{
+  max-height:190px;overflow-y:auto;padding:9px 11px;border-radius:9px;
+  background:#0b1118;border:1px solid #354659;font-size:13px;line-height:1.55;margin:10px 0;
+}
+.v1210-bolt-log div{padding:3px 0;border-bottom:1px solid #ffffff10}
+.v1210-bolt-log div:last-child{border:0}
+.v1210-jade{
+  padding:12px;border-radius:10px;border:1px solid #4e7366;
+  background:linear-gradient(145deg,#142524,#101922);
+  display:flex;flex-direction:column;gap:6px;
+}
+.v1210-jade strong{color:#9ce0c4;font-size:15px}
+.v1210-badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11.5px;border:1px solid #6b5737;color:#f0d49a;background:#272015}
+@media(max-width:600px){.v1210-grid{grid-template-columns:1fr}}
+</style>
+<script id="v1210-cultivation-depth">
+(()=>{'use strict';
+if(window.__v1210)return;
+window.__v1210=true;
+
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clamp=n=>Math.max(0,Math.min(100,Number(n)||0));
+const living=()=>Array.isArray(window.G?.people)?window.G.people.filter(p=>p&&p.alive!==false):[];
+const getP=id=>window.G?.people?.find(p=>p&&String(p.id)===String(id));
+
+/* ====== 1. DỮ LIỆU ĐAN DƯỢC & PHÁP KHÍ ====== */
+const PILLS=[
+  {id:'pill_trucco',name:'Trúc Cơ Đan',icon:'💊',stones:40,food:40,target:'Trúc Cơ',bonus:22,desc:'Tăng +22% tỷ lệ Độ Kiếp từ Luyện Khí lên Trúc Cơ.'},
+  {id:'pill_kimdan',name:'Kết Kim Đan',icon:'🟡',stones:120,food:80,target:'Kim Đan',bonus:25,desc:'Tăng +25% tỷ lệ Độ Kiếp từ Trúc Cơ lên Kim Đan.'},
+  {id:'pill_nguyenanh',name:'Nguyên Anh Đan',icon:'🟣',stones:280,food:150,target:'Nguyên Anh',bonus:28,desc:'Tăng +28% tỷ lệ Độ Kiếp từ Kim Đan lên Nguyên Anh.'},
+  {id:'pill_hoilinh',name:'Hồi Linh Đan',icon:'🧪',stones:25,food:30,target:'heal',bonus:40,desc:'Hồi ngay +40 Thể lực, giảm 40 Mệt mỏi và +8 Tâm trạng cho 1 đệ tử.'}
+];
+
+const ARTIFACTS=[
+  {id:'art_sword',name:'Thanh Phong Kiếm',icon:'🗡️',stones:60,food:0,tribBonus:12,xpBonus:10,safe:false,desc:'Pháp khí kiếm đạo: +12% tỷ lệ Độ Kiếp, +10% tốc độ tu luyện.'},
+  {id:'art_jade',name:'Hộ Tâm Ngọc Bội',icon:'🧿',stones:85,food:40,tribBonus:18,xpBonus:5,safe:true,desc:'Pháp khí phòng ngự: +18% tỷ lệ Độ Kiếp, giảm một nửa thương tích nếu thất bại.'},
+  {id:'art_gourd',name:'Tụ Linh Hồ Lô',icon:'🏺',stones:110,food:60,tribBonus:6,xpBonus:25,safe:false,desc:'Pháp khí phụ trợ: +25% tốc độ tu luyện mỗi ngày, +6% tỷ lệ Độ Kiếp.'},
+  {id:'art_seal',name:'Cửu Tiêu Lôi Ấn',icon:'⚡',stones:220,food:100,tribBonus:28,xpBonus:15,safe:true,desc:'Pháp khí thượng phẩm: +28% tỷ lệ Độ Kiếp, +15% tốc độ tu luyện.'}
+];
+
+/* ====== 2. KHỞI TẠO DỮ LIỆU BỀN VỮNG ====== */
+function ensure1210(){
+  const G=window.G; if(!G)return;
+  if(!G.craft1210 || typeof G.craft1210!=='object'){
+    G.craft1210={sub:'alchemy',pills:{},artifacts:[],jades:[],nextArtId:1,nextJadeId:1};
+  }
+  const c=G.craft1210;
+  if(!c.pills)c.pills={};
+  if(!Array.isArray(c.artifacts))c.artifacts=[];
+  if(!Array.isArray(c.jades))c.jades=[];
+  if(!Number.isFinite(c.nextArtId))c.nextArtId=c.artifacts.length+1;
+  if(!Number.isFinite(c.nextJadeId))c.nextJadeId=c.jades.length+1;
+  if(!c.sub)c.sub='alchemy';
+}
+
+function hasAlchemist(){
+  return living().some(p=>/đan|dược|y tu/i.test(String(p.role||'')+' '+String(p.trait||'')));
+}
+function hasBlacksmith(){
+  return living().some(p=>/luyện khí|thợ rèn|trận|phù/i.test(String(p.role||'')+' '+String(p.trait||'')));
+}
+function realmRank(realm){
+  const r=String(realm||'');
+  if(/Hóa Thần/i.test(r))return 5;
+  if(/Nguyên Anh/i.test(r))return 4;
+  if(/Kim Đan/i.test(r))return 3;
+  if(/Trúc Cơ/i.test(r))return 2;
+  return 1;
+}
+function nextTribulationInfo(p){
+  const r=String(p?.realm||'');
+  if(/Luyện Khí/i.test(r)){
+    return {nextRealm:'Trúc Cơ sơ kỳ',targetKey:'Trúc Cơ',bolts:3,arrayCost:50,baseRate:55,prestige:4};
+  }
+  if(/Trúc Cơ/i.test(r)){
+    return {nextRealm:'Kim Đan sơ kỳ',targetKey:'Kim Đan',bolts:6,arrayCost:110,baseRate:42,prestige:9};
+  }
+  if(/Kim Đan/i.test(r)){
+    return {nextRealm:'Nguyên Anh sơ kỳ',targetKey:'Nguyên Anh',bolts:9,arrayCost:240,baseRate:32,prestige:18};
+  }
+  if(/Nguyên Anh/i.test(r)){
+    return {nextRealm:'Hóa Thần sơ kỳ',targetKey:'Nguyên Anh',bolts:9,arrayCost:400,baseRate:22,prestige:30};
+  }
+  return null;
+}
+function equippedArtifactOf(pid){
+  ensure1210();
+  return window.G.craft1210.artifacts.find(a=>String(a.ownerId)===String(pid))||null;
+}
+function bestProtectorOf(p){
+  const G=window.G; if(!G||!p)return null;
+  const rels=(G.relations||[]).filter(r=>String(r.a)===String(p.id)||String(r.b)===String(p.id))
+    .map(r=>{
+      const oid=String(r.a)===String(p.id)?r.b:r.a;
+      const other=getP(oid);
+      return (other&&other.alive!==false&&!window.isAwayFromSect?.(other))?{p:other,val:Number(r.value)||0}:null;
+    }).filter(Boolean).sort((a,b)=>b.val-a.val);
+  return (rels[0]&&rels[0].val>=25)?rels[0].p:null;
+}
+
+/* ====== 3. HÀNH ĐỘNG LUYỆN ĐAN & LUYỆN KHÍ ====== */
+window.craftPill1210=function(pillId){
+  ensure1210();
+  const G=window.G, def=PILLS.find(x=>x.id===pillId); if(!def)return;
+  const disc=hasAlchemist()?0.85:1;
+  const sCost=Math.round(def.stones*disc), fCost=Math.round(def.food*disc);
+  if((Number(G.stones)||0)<sCost)return window.toast?.(`Không đủ ${sCost} linh thạch.`);
+  if((Number(G.food)||0)<fCost)return window.toast?.(`Không đủ ${fCost} lương thực.`);
+  G.stones-=sCost; G.food-=fCost;
+  G.craft1210.pills[pillId]=(Number(G.craft1210.pills[pillId])||0)+1;
+  window.log?.(`🔥 Lò đan khai hỏa thành công: luyện được 1 viên 【${def.name}】.`);
+  window.render?.();
+  window.toast?.(`Luyện thành công ${def.name}!`);
+};
+
+window.craftArtifact1210=function(artId){
+  ensure1210();
+  const G=window.G, def=ARTIFACTS.find(x=>x.id===artId); if(!def)return;
+  const disc=hasBlacksmith()?0.85:1;
+  const sCost=Math.round(def.stones*disc), fCost=Math.round(def.food*disc);
+  if((Number(G.stones)||0)<sCost)return window.toast?.(`Không đủ ${sCost} linh thạch.`);
+  if((Number(G.food)||0)<fCost)return window.toast?.(`Không đủ ${fCost} lương thực.`);
+  G.stones-=sCost; G.food-=fCost;
+  G.craft1210.artifacts.push({
+    uid:G.craft1210.nextArtId++,
+    tplId:def.id,
+    name:def.name,
+    icon:def.icon,
+    tribBonus:def.tribBonus,
+    xpBonus:def.xpBonus,
+    safe:def.safe,
+    ownerId:null,
+    craftedDay:G.day||1
+  });
+  window.log?.(`⚒️ Lò rèn hoàn thành pháp khí 【${def.name}】, nhập vào kho sơn môn.`);
+  window.render?.();
+  window.toast?.(`Chế tạo thành công ${def.name}!`);
+};
+
+window.equipArtifact1210=function(uid){
+  ensure1210();
+  const art=window.G.craft1210.artifacts.find(a=>a.uid===uid); if(!art)return;
+  const sel=document.getElementById('v1210-eq-'+uid);
+  const pid=sel?Number(sel.value):0;
+  if(!pid){
+    art.ownerId=null;
+    window.render?.();
+    return window.toast?.(`Đã thu hồi ${art.name} về kho.`);
+  }
+  const p=getP(pid); if(!p)return;
+  // Tháo pháp khí cũ của người này nếu có
+  window.G.craft1210.artifacts.forEach(a=>{if(String(a.ownerId)===String(pid))a.ownerId=null;});
+  art.ownerId=p.id;
+  window.log?.(`⚔️ Chưởng môn ban pháp khí 【${art.name}】 cho ${p.name}.`);
+  window.render?.();
+  window.toast?.(`${p.name} đã trang bị ${art.name}!`);
+};
+
+window.useHealPill1210=function(){
+  ensure1210();
+  const G=window.G;
+  if((Number(G.craft1210.pills.pill_hoilinh)||0)<1)return window.toast?.('Trong kho không còn Hồi Linh Đan.');
+  const pid=Number(document.getElementById('v1210-heal-target')?.value);
+  const p=getP(pid); if(!p)return window.toast?.('Hãy chọn đệ tử cần dùng đan.');
+  G.craft1210.pills.pill_hoilinh--;
+  p.mood=clamp((Number(p.mood)||50)+8);
+  if(p.npcLife){
+    p.npcLife.health=clamp((Number(p.npcLife.health)||100)+40);
+    p.npcLife.fatigue=clamp((Number(p.npcLife.fatigue)||0)-40);
+  }
+  window.log?.(`🧪 ${p.name} dùng 1 viên Hồi Linh Đan, thể lực và tinh thần hồi phục rõ rệt.`);
+  window.render?.();
+  window.toast?.(`${p.name} đã hồi phục thể lực!`);
+};
+
+/* ====== 4. SỰ KIỆN ĐỘ KIẾP TƯƠNG TÁC ====== */
+const tribState={pid:null,useArray:false,usePill:false,useFriend:false,running:false};
+
+function calcTribRate(p, info){
+  let rate=info.baseRate;
+  rate+=Math.round(((Number(p.intelligence)||40)-40)*0.25);
+  rate+=Math.round(((Number(p.luck)||40)-40)*0.3);
+  rate+=Math.round(((Number(p.mood)||50)-50)*0.15);
+  rate+=Number(p.tribulationResist1210)||0;
+  const art=equippedArtifactOf(p.id);
+  if(art)rate+=art.tribBonus;
+  if(tribState.useArray)rate+=18;
+  if(tribState.usePill){
+    const pDef=PILLS.find(x=>x.target===info.targetKey);
+    if(pDef)rate+=pDef.bonus;
+  }
+  if(tribState.useFriend && bestProtectorOf(p))rate+=12;
+  return Math.max(10,Math.min(96,Math.round(rate)));
+}
+
+window.openTribulation1210=function(pid){
+  ensure1210();
+  const p=getP(pid); if(!p||p.alive===false)return;
+  const info=nextTribulationInfo(p);
+  if(!info)return window.toast?.(`${p.name} đã đạt cảnh giới đỉnh phong!`);
+  tribState.pid=p.id;
+  tribState.useArray=false;
+  tribState.usePill=false;
+  tribState.useFriend=false;
+  tribState.running=false;
+  renderTribModal();
+};
+
+function renderTribModal(){
+  const G=window.G, p=getP(tribState.pid); if(!p)return;
+  const info=nextTribulationInfo(p); if(!info)return;
+  const art=equippedArtifactOf(p.id);
+  const friend=bestProtectorOf(p);
+  const pillDef=PILLS.find(x=>x.target===info.targetKey);
+  const pillCount=pillDef?(Number(G.craft1210.pills[pillDef.id])||0):0;
+  const rate=calcTribRate(p,info);
+
+  window.showModal?.(`
+    <h2>⚡ Đài Độ Kiếp · ${esc(p.name)}</h2>
+    <p class="muted" style="margin:0">Cảnh giới hiện tại: <b>${esc(p.realm)}</b> → Mục tiêu: <b style="color:#f3d794">${esc(info.nextRealm)}</b> (${info.bolts} đạo Thiên Lôi)</p>
+    <div class="v1210-trib-box">
+      <div class="row">
+        <span>Tỷ lệ vượt kiếp dự kiến</span>
+        <strong style="font-size:22px;color:${rate>=70?'#80bd98':rate>=45?'#f1d58e':'#df8879'}">${rate}%</strong>
+      </div>
+      <small class="muted">
+        ${art?`⚔️ Đang mang ${esc(art.name)} (+${art.tribBonus}%) · `:''}
+        ${p.tribulationResist1210?`⚡ Kháng lôi tích lũy (+${p.tribulationResist1210}%) · `:''}
+        🧠 Thông minh ${p.intelligence||45} · 🍀 May mắn ${p.luck||45}
+      </small>
+    </div>
+
+    <div class="v1210-trib-opt ${tribState.useArray?'on':''}" onclick="toggleTribOpt1210('array')">
+      <div>
+        <b>🛡️ Bật Hộ Sơn Đại Trận (+18%)</b>
+        <small>Tiêu hao ${info.arrayCost} linh thạch (Hiện có: ${G.stones})</small>
+      </div>
+      <span class="chip ${tribState.useArray?'gold':''}">${tribState.useArray?'Đã bật':'Chưa bật'}</span>
+    </div>
+
+    <div class="v1210-trib-opt ${tribState.usePill?'on':''}" onclick="toggleTribOpt1210('pill')">
+      <div>
+        <b>${pillDef?pillDef.icon:'💊'} Ban ${esc(pillDef?.name||'Đan Đột Phá')} (+${pillDef?.bonus||20}%)</b>
+        <small>Kho hiện có: ${pillCount} viên</small>
+      </div>
+      <span class="chip ${tribState.usePill?'gold':''}">${tribState.usePill?'Đã dùng':pillCount>0?'Có sẵn':'Hết đan'}</span>
+    </div>
+
+    <div class="v1210-trib-opt ${tribState.useFriend?'on':''}" onclick="toggleTribOpt1210('friend')">
+      <div>
+        <b>🤝 Cử Đạo Lữ / Tri Kỷ hộ pháp (+12%)</b>
+        <small>${friend?`${esc(friend.name)} sẵn sàng ra ngoài trận hộ pháp (Miễn phí)`:'Chưa có đồng môn nào đủ thân thiết (≥ +25)'}</small>
+      </div>
+      <span class="chip ${tribState.useFriend?'gold':''}">${tribState.useFriend?'Đã cử':friend?'Sẵn sàng':'Không có'}</span>
+    </div>
+
+    <div id="v1210-bolt-area"></div>
+    <div class="actions" id="v1210-trib-actions">
+      <button class="btn gold" onclick="runTribulation1210()">⚡ Dẫn Lôi Độ Kiếp</button>
+      <button class="btn" onclick="closeModal()">Để sau</button>
+    </div>
+  `);
+}
+
+window.toggleTribOpt1210=function(kind){
+  if(tribState.running)return;
+  const G=window.G, p=getP(tribState.pid), info=nextTribulationInfo(p);
+  if(!p||!info)return;
+  if(kind==='array'){
+    if(!tribState.useArray && (Number(G.stones)||0)<info.arrayCost)return window.toast?.(`Không đủ ${info.arrayCost} linh thạch.`);
+    tribState.useArray=!tribState.useArray;
+  }
+  if(kind==='pill'){
+    const pillDef=PILLS.find(x=>x.target===info.targetKey);
+    const cnt=pillDef?(Number(G.craft1210.pills[pillDef.id])||0):0;
+    if(!tribState.usePill && cnt<1)return window.toast?.(`Không có ${pillDef?.name||'đan'} trong kho. Hãy luyện ở mục Luyện Đan!`);
+    tribState.usePill=!tribState.usePill;
+  }
+  if(kind==='friend'){
+    if(!tribState.useFriend && !bestProtectorOf(p))return window.toast?.('Chưa có đồng môn đủ thân thiết để hộ pháp.');
+    tribState.useFriend=!tribState.useFriend;
+  }
+  renderTribModal();
+};
+
+window.runTribulation1210=function(){
+  if(tribState.running)return;
+  const G=window.G, p=getP(tribState.pid), info=nextTribulationInfo(p);
+  if(!p||!info)return;
+
+  if(tribState.useArray){
+    if((Number(G.stones)||0)<info.arrayCost)return window.toast?.('Không đủ linh thạch bật trận.');
+    G.stones-=info.arrayCost;
+  }
+  const pillDef=PILLS.find(x=>x.target===info.targetKey);
+  if(tribState.usePill && pillDef){
+    if((Number(G.craft1210.pills[pillDef.id])||0)<1)return window.toast?.('Hết đan đột phá.');
+    G.craft1210.pills[pillDef.id]--;
+  }
+
+  tribState.running=true;
+  const rate=calcTribRate(p,info);
+  const success=(Math.random()*100)<rate;
+  const art=equippedArtifactOf(p.id);
+  const friend=tribState.useFriend?bestProtectorOf(p):null;
+  const area=document.getElementById('v1210-bolt-area');
+  const acts=document.getElementById('v1210-trib-actions');
+  if(acts)acts.innerHTML='<button class="btn" disabled>⚡ Thiên lôi đang giáng xuống...</button>';
+  if(area)area.innerHTML='<div class="v1210-bolt-log" id="v1210-bolt-log"><div>🌩️ Kiếp vân tụ đỉnh sơn môn, thiên địa biến sắc...</div></div>';
+
+  const logBox=document.getElementById('v1210-bolt-log');
+  let step=0;
+  const timer=setInterval(()=>{
+    step++;
+    if(step<=info.bolts){
+      let line=`⚡ Đạo Thiên Lôi thứ ${step}/${info.bolts} giáng xuống! `;
+      if(step===1 && tribState.useArray) line+='Hộ Sơn Đại Trận phát sáng, hóa giải phần lớn uy áp.';
+      else if(step===2 && tribState.usePill) line+=`${pillDef?.name||'Linh đan'} tan chảy, hộ trụ đan điền.`;
+      else if(step===3 && friend) line+=`${friend.name} ra tay hộ pháp, ổn định khí trường.`;
+      else if(art && step%2===0) line+=`${art.name} ngân vang, đỡ trọn một kích.`;
+      else line+=`${p.name} vận toàn lực nghênh đón lôi kiếp!`;
+      if(logBox){
+        logBox.innerHTML+=`<div>${esc(line)}</div>`;
+        logBox.scrollTop=logBox.scrollHeight;
+      }
+      return;
+    }
+    clearInterval(timer);
+    if(success){
+      p.realm=info.nextRealm;
+      p.mood=clamp((Number(p.mood)||50)+15);
+      p.tribulationResist1210=0;
+      G.prestige=clamp((Number(G.prestige)||0)+info.prestige);
+      if(logBox)logBox.innerHTML+=`<div style="color:#80bd98;font-weight:700">✨ Kiếp vân tan biến! ${esc(p.name)} độ kiếp thành công, chính thức bước vào 【${esc(info.nextRealm)}】! (+${info.prestige} Danh vọng)</div>`;
+      window.log?.(`⚡ ${p.name} vượt qua ${info.bolts} đạo thiên lôi, đột phá lên 【${info.nextRealm}】!`);
+    }else{
+      const dmg=art?.safe?15:30;
+      p.mood=clamp((Number(p.mood)||50)-10);
+      p.tribulationResist1210=(Number(p.tribulationResist1210)||0)+10;
+      if(p.npcLife){
+        p.npcLife.health=clamp((Number(p.npcLife.health)||100)-dmg);
+        p.npcLife.fatigue=clamp((Number(p.npcLife.fatigue)||0)+25);
+      }
+      if(logBox)logBox.innerHTML+=`<div style="color:#df8879;font-weight:700">💥 Đạo lôi cuối quá mạnh! ${esc(p.name)} độ kiếp thất bại (-${dmg} Thể lực), nhưng ngộ ra quy luật thiên lôi (+10% Kháng Lôi cho lần sau).</div>`;
+      window.log?.(`🌩️ ${p.name} độ kiếp lên ${info.nextRealm} bất thành, tạm lui về dưỡng thương (+10% Kháng Lôi).`);
+    }
+    if(logBox)logBox.scrollTop=logBox.scrollHeight;
+    if(acts)acts.innerHTML='<button class="btn gold" onclick="closeModal();render()">Hoàn tất</button>';
+    tribState.running=false;
+    window.render?.();
+  }, 420);
+};
+
+/* ====== 5. TÀNG KINH CÁC · NGỌC GIẢN TÂM ĐẮC ====== */
+window.writeJadeSlip1210=function(){
+  ensure1210();
+  const G=window.G;
+  const pid=Number(document.getElementById('v1210-author')?.value);
+  const p=getP(pid); if(!p)return window.toast?.('Hãy chọn đệ tử viết Ngọc giản.');
+  const rank=realmRank(p.realm);
+  if(rank<2)return window.toast?.('Cần đạt từ cảnh giới Trúc Cơ trở lên mới có thể khắc Ngọc giản tâm đắc.');
+  if((Number(G.stones)||0)<35)return window.toast?.('Cần 35 linh thạch để chuẩn bị Ngọc giản trắng.');
+  const already=G.craft1210.jades.some(j=>String(j.authorId)===String(p.id)&&j.rank===rank);
+  if(already)return window.toast?.(`${p.name} đã khắc Ngọc giản ở cảnh giới này rồi.`);
+
+  G.stones-=35;
+  const xpBoost=rank>=4?40:rank===3?25:15;
+  const title=`${p.name} · ${p.role||'Tu sĩ'} Tâm Đắc (${p.realm})`;
+  G.craft1210.jades.unshift({
+    id:G.craft1210.nextJadeId++,
+    title,
+    authorId:p.id,
+    authorName:p.name,
+    realm:p.realm,
+    rank,
+    xpBoost,
+    day:G.day||1,
+    learners:[]
+  });
+  G.prestige=clamp((Number(G.prestige)||0)+2);
+  window.log?.(`📜 ${p.name} khắc thành công Ngọc giản 【${title}】 lưu vào Tàng Kinh Các.`);
+  window.render?.();
+  window.toast?.('Đã lưu Ngọc giản vào Tàng Kinh Các!');
+};
+
+window.learnJadeSlip1210=function(jadeId){
+  ensure1210();
+  const G=window.G;
+  const jade=G.craft1210.jades.find(j=>j.id===jadeId); if(!jade)return;
+  const pid=Number(document.getElementById('v1210-learner-'+jadeId)?.value);
+  const p=getP(pid); if(!p)return window.toast?.('Hãy chọn đệ tử mượn đọc.');
+  if(String(p.id)===String(jade.authorId))return window.toast?.('Không cần tự học lại tâm đắc của chính mình.');
+  if(jade.learners.includes(p.id))return window.toast?.(`${p.name} đã lĩnh hội Ngọc giản này rồi.`);
+
+  jade.learners.push(p.id);
+  p.jadeBoost1210=Math.max(Number(p.jadeBoost1210)||0, jade.xpBoost);
+  p.learnedJadeTitle1210=jade.title;
+  p.intelligence=Math.min(100,(Number(p.intelligence)||40)+(jade.rank>=3?4:2));
+  if(p.npcLife)p.npcLife.trainingXp=(Number(p.npcLife.trainingXp)||0)+40;
+  p.mood=clamp((Number(p.mood)||50)+6);
+  window.log?.(`📖 ${p.name} lĩnh hội Ngọc giản của tiền bối ${jade.authorName} (+${jade.xpBoost}% tốc độ tu luyện).`);
+  window.render?.();
+  window.toast?.(`${p.name} đã lĩnh hội tâm đắc!`);
+};
+
+/* ====== 6. GIAO DIỆN TAB ĐAN · KHÍ · KINH ====== */
+window.setCraftSub1210=function(sub){
+  ensure1210();
+  window.G.craft1210.sub=sub;
+  window.render?.();
+};
+
+function craftView1210(){
+  ensure1210();
+  const G=window.G, c=G.craft1210, sub=c.sub||'alchemy';
+  const ps=living();
+  const alchDisc=hasAlchemist(), smithDisc=hasBlacksmith();
+
+  const subbar=`
+    <div class="v1210-subbar">
+      <button class="btn ${sub==='alchemy'?'active':''}" onclick="setCraftSub1210('alchemy')">🔥 Luyện Đan & Pháp Khí</button>
+      <button class="btn ${sub==='tribulation'?'active':''}" onclick="setCraftSub1210('tribulation')">⚡ Đài Độ Kiếp</button>
+      <button class="btn ${sub==='library'?'active':''}" onclick="setCraftSub1210('library')">📜 Tàng Kinh Các (${c.jades.length})</button>
+    </div>`;
+
+  let body='';
+  if(sub==='alchemy'){
+    const pillCards=PILLS.map(d=>{
+      const sc=Math.round(d.stones*(alchDisc?0.85:1)), fc=Math.round(d.food*(alchDisc?0.85:1));
+      const owned=Number(c.pills[d.id])||0;
+      return `<div class="v1210-card">
+        <div class="v1210-card-head"><strong>${d.icon} ${esc(d.name)}</strong><span class="chip gold">Kho: ${owned}</span></div>
+        <p>${esc(d.desc)}</p>
+        <div class="v1210-cost">Nguyên liệu: 💠 ${sc} linh thạch · 🌾 ${fc} lương thực</div>
+        <button class="btn gold" onclick="craftPill1210('${d.id}')">🔥 Luyện 1 viên</button>
+      </div>`;
+    }).join('');
+
+    const artCards=ARTIFACTS.map(d=>{
+      const sc=Math.round(d.stones*(smithDisc?0.85:1)), fc=Math.round(d.food*(smithDisc?0.85:1));
+      return `<div class="v1210-card">
+        <div class="v1210-card-head"><strong>${d.icon} ${esc(d.name)}</strong><span class="chip">+${d.tribBonus}% Kiếp</span></div>
+        <p>${esc(d.desc)}</p>
+        <div class="v1210-cost">Nguyên liệu: 💠 ${sc} linh thạch${fc?` · 🌾 ${fc} lương thực`:''}</div>
+        <button class="btn gold" onclick="craftArtifact1210('${d.id}')">⚒️ Rèn pháp khí</button>
+      </div>`;
+    }).join('');
+
+    const ownedArts=c.artifacts.map(a=>{
+      const owner=a.ownerId?getP(a.ownerId):null;
+      const opts=`<option value="0">-- Để trong kho --</option>`+ps.map(p=>`<option value="${p.id}" ${String(p.id)===String(a.ownerId)?'selected':''}>${esc(p.name)} (${esc(p.realm)})</option>`).join('');
+      return `<div class="person">
+        <div class="info">
+          <strong>${a.icon} ${esc(a.name)}</strong>
+          <small>+${a.tribBonus}% Độ Kiếp · +${a.xpBonus}% Tốc độ tu luyện · ${owner?`Đang trang bị: ${esc(owner.name)}`:'Đang ở kho'}</small>
+        </div>
+        <div class="v1210-row" style="min-width:220px">
+          <select id="v1210-eq-${a.uid}">${opts}</select>
+          <button class="btn" onclick="equipArtifact1210(${a.uid})">Cập nhật</button>
+        </div>
+      </div>`;
+    }).join('');
+
+    const healCount=Number(c.pills.pill_hoilinh)||0;
+    const healBox=healCount>0?`
+      <div class="v1210-row" style="margin-top:10px;padding-top:10px;border-top:1px solid #354454">
+        <span class="chip good">🧪 Hồi Linh Đan: ${healCount}</span>
+        <select id="v1210-heal-target">${ps.map(p=>`<option value="${p.id}">${esc(p.name)} (Thể lực ${Math.round(p.npcLife?.health??100)}%)</option>`).join('')}</select>
+        <button class="btn gold" onclick="useHealPill1210()">Cho dùng đan</button>
+      </div>`:'';
+
+    body=`
+      <section class="panel">
+        <div class="section-head">
+          <div><h2>🔥 Đan Phòng · Luyện Đan Đột Phá</h2><span class="muted">${alchDisc?'Có Đan sư/Y tu trong môn: giảm 15% nguyên liệu!':'Chiêu mộ Đan sư/Y tu để được giảm 15% nguyên liệu.'}</span></div>
+          <span class="chip gold">💠 ${G.stones} · 🌾 ${G.food}</span>
+        </div>
+        <div class="v1210-grid">${pillCards}</div>
+        ${healBox}
+      </section>
+      <section class="panel">
+        <div class="section-head">
+          <div><h2>⚒️ Khí Các · Chế Tạo Pháp Khí</h2><span class="muted">${smithDisc?'Có Luyện khí sư/Trận sư trong môn: giảm 15% nguyên liệu!':'Pháp khí trang bị cho đệ tử giúp tăng tốc tu luyện & vượt thiên kiếp.'}</span></div>
+        </div>
+        <div class="v1210-grid">${artCards}</div>
+      </section>
+      <section class="panel">
+        <h2>🎒 Kho Pháp Khí & Trang Bị (${c.artifacts.length})</h2>
+        ${ownedArts||'<div class="empty">Chưa chế tạo pháp khí nào.</div>'}
+      </section>`;
+  } else if(sub==='tribulation'){
+    const rows=ps.map(p=>{
+      const info=nextTribulationInfo(p);
+      const art=equippedArtifactOf(p.id);
+      return `<div class="person">
+        <div class="info">
+          <strong>${esc(p.name)} <span class="chip">${esc(p.realm)}</span></strong>
+          <small>${info?`Mục tiêu: ${esc(info.nextRealm)} (${info.bolts} đạo lôi)`:'Đã đạt đỉnh phong cảnh giới'}${art?` · ${art.icon} ${esc(art.name)}`:''}${p.tribulationResist1210?` · ⚡ Kháng lôi +${p.tribulationResist1210}%`:''}</small>
+        </div>
+        ${info?`<button class="btn gold" onclick="openTribulation1210(${p.id})">⚡ Độ Kiếp</button>`:'<span class="chip good">Đỉnh phong</span>'}
+      </div>`;
+    }).join('');
+    body=`<section class="panel">
+      <div class="section-head">
+        <div><h2>⚡ Đài Độ Kiếp Sơn Môn</h2><span class="muted">Đệ tử vượt thiên lôi để đột phá đại cảnh giới. Chuẩn bị Hộ Sơn Trận, Đan Đột Phá và Pháp Khí trước khi dẫn lôi!</span></div>
+      </div>
+      ${rows||'<div class="empty">Chưa có đệ tử nào trong tông môn.</div>'}
+    </section>`;
+  } else {
+    const elders=ps.filter(p=>realmRank(p.realm)>=2);
+    const jadeCards=c.jades.map(j=>{
+      const opts=ps.filter(p=>String(p.id)!==String(j.authorId)&&!j.learners.includes(p.id))
+        .map(p=>`<option value="${p.id}">${esc(p.name)} (${esc(p.realm)})</option>`).join('');
+      return `<div class="v1210-jade">
+        <div class="v1210-card-head">
+          <strong>📜 ${esc(j.title)}</strong>
+          <span class="chip good">+${j.xpBoost}% Tu luyện</span>
+        </div>
+        <p class="muted" style="margin:0;font-size:12.5px">Tác giả: ${esc(j.authorName)} · Khắc ngày ${j.day} · Đã truyền cho ${j.learners.length} đệ tử</p>
+        ${opts?`<div class="v1210-row"><select id="v1210-learner-${j.id}">${opts}</select><button class="btn gold" onclick="learnJadeSlip1210(${j.id})">📖 Truyền thụ</button></div>`:'<small class="muted">Mọi đệ tử hiện tại đều đã lĩnh hội ngọc giản này.</small>'}
+      </div>`;
+    }).join('');
+
+    body=`<section class="panel">
+      <div class="section-head">
+        <div><h2>📜 Tàng Kinh Các · Ngọc Giản Tâm Đắc</h2><span class="muted">Đệ tử từ Trúc Cơ trở lên khắc lại tâm đắc tu hành để truyền thừa cho tân nhân & hậu duệ đời sau.</span></div>
+      </div>
+      <div class="v1210-row" style="margin-bottom:14px">
+        <select id="v1210-author">
+          ${elders.length?elders.map(p=>`<option value="${p.id}">${esc(p.name)} · ${esc(p.realm)}</option>`).join(''):'<option value="">Chưa có ai đạt Trúc Cơ trở lên</option>'}
+        </select>
+        <button class="btn gold" onclick="writeJadeSlip1210()" ${elders.length?'':'disabled'}>✍️ Khắc Ngọc Giản · 💠 35</button>
+      </div>
+      <div class="v1210-grid">${jadeCards||'<div class="empty">Tàng Kinh Các chưa có Ngọc giản tâm đắc nào.</div>'}</div>
+    </section>`;
+  }
+  return subbar+body;
+}
+
+/* ====== 7. GẮN VÀO MENU, RENDER, ADVANCE & PROFILE ====== */
+function ensureNavBtn1210(){
+  const nav=document.querySelector('nav.nav');
+  if(!nav || nav.querySelector('button[data-tab="craft1210"]'))return;
+  const btn=document.createElement('button');
+  btn.dataset.tab='craft1210';
+  btn.innerHTML='⚗️ Đan · Khí · Kinh';
+  btn.addEventListener('click',()=>window.setTab?.('craft1210'));
+  const after=nav.querySelector('button[data-tab="sectVault"]')||nav.querySelector('button[data-tab="people"]');
+  if(after)after.insertAdjacentElement('afterend',btn);
+  else nav.prepend(btn);
+}
+
+const prevRender1210=window.render;
+if(typeof prevRender1210==='function'){
+  window.render=function(){
+    ensure1210();
+    ensureNavBtn1210();
+    const r=prevRender1210.apply(this,arguments);
+    if(window.G?.tab==='craft1210'){
+      document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab==='craft1210'));
+      const main=document.getElementById('main');
+      if(main)main.innerHTML=craftView1210();
+    }
+    return r;
+  };
+}
+
+const prevAdv1210=window.advance;
+if(typeof prevAdv1210==='function'){
+  window.advance=function(n){
+    const r=prevAdv1210.apply(this,arguments);
+    try{
+      ensure1210();
+      const days=Math.max(1,Number(n)||1);
+      living().forEach(p=>{
+        if(!p.npcLife)return;
+        const art=equippedArtifactOf(p.id);
+        const boost=(art?art.xpBonus:0)+(Number(p.jadeBoost1210)||0);
+        if(boost>0)p.npcLife.trainingXp=(Number(p.npcLife.trainingXp)||0)+(boost/100)*days*0.8;
+      });
+    }catch(_){}
+    return r;
+  };
+}
+
+const prevProf1210=window.profile;
+if(typeof prevProf1210==='function'){
+  window.profile=function(id){
+    const r=prevProf1210.apply(this,arguments);
+    try{
+      const p=getP(id), modal=document.getElementById('modal');
+      if(!p||!modal)return r;
+      const art=equippedArtifactOf(p.id);
+      const jade=p.learnedJadeTitle1210;
+      if(art||jade){
+        const box=document.createElement('div');
+        box.className='behavior-card';
+        box.innerHTML=`<h3>⚔️ Trang bị & Truyền thừa</h3>
+          ${art?`<p>${art.icon} Pháp khí: <b>${esc(art.name)}</b> (+${art.tribBonus}% Độ Kiếp, +${art.xpBonus}% Tu luyện)</p>`:''}
+          ${jade?`<p>📜 Tâm đắc đã học: <b>${esc(jade)}</b> (+${p.jadeBoost1210||0}% Tu luyện)</p>`:''}`;
+        const acts=modal.querySelector('.actions');
+        if(acts)acts.before(box);else modal.appendChild(box);
+      }
+    }catch(_){}
+    return r;
+  };
+}
+
+ensureNavBtn1210();
+try{window.render?.();}catch(_){}
+})();
+</script>
+
 </body>
 <style id="v94-rich-dialogue-style">
 .dlg-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:4px 0 3px}
@@ -16869,42 +18699,50 @@ const autoLifeMonthTick=()=>{
 };
 
 /* ===== 3. LỊCH LUYỆN XIN PHÉP (1 NGƯỜI ĐẠI DIỆN XIN + THOẠI NHẮC ĐỒNG ĐỘI) ===== */
-const buildRequestQuote=(leader,companions,dest,months)=>{
+const fmtDur50=d=>d>=30?'1 tháng (30 ngày)':`${d} ngày`;
+const buildRequestQuote=(leader,companions,dest,days)=>{
   if(!companions.length){
     return pick([
-      `Bẩm Tông chủ, đệ tử cảm thấy tu vi dạo này cần thêm thực chiến nên muốn một mình đến ${dest.name} lịch luyện khoảng ${months} tháng. Xin Tông chủ ân chuẩn!`,
-      `Thưa Tông chủ, nghe nói ở ${dest.name} có ${dest.reward}, đệ tử muốn xuống núi rèn giũa ${months} tháng rồi sẽ sớm trở về. Mong Tông chủ cho phép.`,
-      `Đệ tử bái kiến Tông chủ! Con đường tu đạo không thể chỉ đóng cửa ngồi thiền, xin Tông chủ cho phép đệ tử đến ${dest.name} du phương ${months} tháng.`
+      `Bẩm Tông chủ, đệ tử cảm thấy tu vi dạo này cần thêm thực chiến nên muốn một mình đến ${dest.name} lịch luyện khoảng ${fmtDur50(days)}. Xin Tông chủ ân chuẩn!`,
+      `Thưa Tông chủ, nghe nói ở ${dest.name} có ${dest.reward}, đệ tử muốn xuống núi rèn giũa ${fmtDur50(days)} rồi sẽ sớm trở về. Mong Tông chủ cho phép.`,
+      `Đệ tử bái kiến Tông chủ! Con đường tu đạo không thể chỉ đóng cửa ngồi thiền, xin Tông chủ cho phép đệ tử đến ${dest.name} du phương ${fmtDur50(days)}.`
     ]);
   }
   const names=companions.map(c=>c.name).join(' và ');
   return pick([
-    `Bẩm Tông chủ, đệ tử vừa bàn bạc với ${names}, chúng đệ tử muốn lập đội cùng nhau đến ${dest.name} lịch luyện khoảng ${months} tháng để tương trợ lẫn nhau. Mong Tông chủ cho phép!`,
-    `Thưa Tông chủ, đệ tử định xuống núi đến ${dest.name} tìm ${dest.reward} trong ${months} tháng. ${names} nghe tin cũng rất muốn đi cùng để mở mang tầm mắt, xin Tông chủ ân chuẩn cho cả nhóm xuất môn!`,
-    `Đệ tử bái kiến Tông chủ! Hiện tại sơn môn yên bình, đệ tử muốn rủ ${names} cùng kết bạn đi ${dest.name} lịch luyện ${months} tháng. Có đồng môn kề vai sát cánh chắc chắn sẽ bình an trở về, không biết Tông chủ có đồng ý không ạ?`
+    `Bẩm Tông chủ, đệ tử vừa bàn bạc với ${names}, chúng đệ tử muốn lập đội cùng nhau đến ${dest.name} lịch luyện khoảng ${fmtDur50(days)} để tương trợ lẫn nhau. Mong Tông chủ cho phép!`,
+    `Thưa Tông chủ, đệ tử định xuống núi đến ${dest.name} tìm ${dest.reward} trong ${fmtDur50(days)}. ${names} nghe tin cũng rất muốn đi cùng để mở mang tầm mắt, xin Tông chủ ân chuẩn cho cả nhóm xuất môn!`,
+    `Đệ tử bái kiến Tông chủ! Hiện tại sơn môn yên bình, đệ tử muốn rủ ${names} cùng kết bạn đi ${dest.name} lịch luyện ${fmtDur50(days)}. Có đồng môn kề vai sát cánh chắc chắn sẽ bình an trở về, không biết Tông chủ có đồng ý không ạ?`
   ]);
 };
 
 const spawnExpeditionRequest=()=>{
   const G=window.G; if(!G||G.expRequests.length>=3)return;
+  const allLiving=living();
+  const maxAway=Math.floor(allLiving.length/2);
+  const curAway=allLiving.filter(p=>typeof window.isAwayFromSect==='function'?window.isAwayFromSect(p):!!p.expedition).length;
+  const slotsLeft=Math.max(0,maxAway-curAway);
+  if(slotsLeft<1)return;
+
   const pendingIds=new Set(G.expRequests.flatMap(r=>[r.leaderId,...r.companionIds].map(String)));
   const pool=atHome().filter(p=>(p.ageYears??20)>=16&&!pendingIds.has(String(p.id)));
   if(!pool.length)return;
 
   const leader=pick(pool);
   const dest=pick(DESTS);
-  const months=dest.months[0]+Math.floor(Math.random()*(dest.months[1]-dest.months[0]+1));
+  const days=10+Math.floor(Math.random()*21); // Tối thiểu 10 ngày, tối đa 30 ngày (1 tháng)
 
-  // 65% tỷ lệ tự lập đội rủ thêm 1-2 người đi chung
+  // 65% tỷ lệ tự lập đội rủ thêm người đi chung, nhưng tổng đoàn không vượt quá slotsLeft (<= phân nửa tông môn)
   const others=pool.filter(p=>p.id!==leader.id);
   const companions=[];
-  if(others.length&&Math.random()<0.65){
+  const maxComp=Math.max(0,slotsLeft-1);
+  if(others.length&&maxComp>0&&Math.random()<0.65){
     const sorted=others.slice().sort((a,b)=>{
       const ra=getRel(leader.id,a.id)?.value||0;
       const rb=getRel(leader.id,b.id)?.value||0;
       return rb-ra;
     });
-    const want=Math.min(sorted.length,Math.random()<0.55?1:2);
+    const want=Math.min(sorted.length,maxComp,Math.random()<0.55?1:2);
     for(let i=0;i<want;i++)companions.push(sorted[i]);
   }
 
@@ -16915,15 +18753,15 @@ const spawnExpeditionRequest=()=>{
     destId:dest.id,
     destName:dest.name,
     rewardHint:dest.reward,
-    months,
-    days:months*30,
+    months:Math.max(1,Math.round(days/30)),
+    days,
     createdDay:G.day,
-    expireDay:G.day+90,
-    quote:buildRequestQuote(leader,companions,dest,months)
+    expireDay:G.day+30,
+    quote:buildRequestQuote(leader,companions,dest,days)
   };
   G.expRequests.unshift(req);
   const who=companions.length?`${leader.name} (xin đi cùng ${companions.map(c=>c.name).join(', ')})`:leader.name;
-  if(typeof window.log==='function')window.log(`🧭 ${who} đến bẩm báo xin phép Tông chủ đi ${dest.name} lịch luyện (${months} tháng).`);
+  if(typeof window.log==='function')window.log(`🧭 ${who} đến bẩm báo xin phép Tông chủ đi ${dest.name} lịch luyện (${fmtDur50(days)}).`);
 };
 
 window.approveExp50=id=>{
@@ -16931,27 +18769,37 @@ window.approveExp50=id=>{
   const G=window.G;
   const req=G.expRequests.find(r=>r.id===id);
   if(!req)return;
+  const allLiving=living();
+  const maxAway=Math.floor(allLiving.length/2);
+  const curAway=allLiving.filter(p=>typeof window.isAwayFromSect==='function'?window.isAwayFromSect(p):!!p.expedition).length;
+  const slotsLeft=Math.max(0,maxAway-curAway);
+  if(slotsLeft<1){
+    if(typeof window.toast==='function')window.toast(`Không thể xuất môn quá phân nửa tông môn (tối đa ${maxAway} người đang đi).`);
+    return;
+  }
   G.expRequests=G.expRequests.filter(r=>r.id!==id);
-  const teamIds=[req.leaderId,...req.companionIds].filter(pid=>{
+  let teamIds=[req.leaderId,...req.companionIds].filter(pid=>{
     const p=getP(pid);
     const away=typeof window.isAwayFromSect==='function'?window.isAwayFromSect(p):!!p?.expedition;
     return p&&p.alive!==false&&!away;
   });
   if(!teamIds.length){window.render();return typeof window.toast==='function'&&window.toast('Nhân sự không còn ở sơn môn.')}
+  if(teamIds.length>slotsLeft)teamIds=teamIds.slice(0,slotsLeft);
+  const tripDays=Math.max(10,Math.min(30,Number(req.days)||20));
   const exp={
-    id:req.id,leaderId:req.leaderId,team:teamIds,
+    id:req.id,leaderId:teamIds[0],team:teamIds,
     destId:req.destId,destName:req.destName,
-    startDay:G.day,totalDays:req.days,daysLeft:req.days
+    startDay:G.day,totalDays:tripDays,daysLeft:tripDays
   };
   G.expActive.unshift(exp);
   teamIds.forEach(pid=>{
     const p=getP(pid);
     if(p){
-      p.expedition={id:exp.id,dest:exp.destName,returnDay:G.day+req.days};
+      p.expedition={id:exp.id,dest:exp.destName,returnDay:G.day+tripDays};
       p.mood=clamp((p.mood||65)+6);
     }
   });
-  if(typeof window.log==='function')window.log(`✅ Tông chủ cho phép ${teamIds.map(pid=>getP(pid)?.name).filter(Boolean).join(', ')} xuất môn đến ${req.destName} lịch luyện (${req.months} tháng).`);
+  if(typeof window.log==='function')window.log(`✅ Tông chủ cho phép ${teamIds.map(pid=>getP(pid)?.name).filter(Boolean).join(', ')} xuất môn đến ${req.destName} lịch luyện (${fmtDur50(tripDays)}).`);
   window.render();
   if(typeof window.toast==='function')window.toast('Đã chuẩn tấu cho đệ tử lên đường lịch luyện!');
 };
@@ -16978,7 +18826,8 @@ const settleExpedition=exp=>{
 
   const stGain=dest.stones[0]+Math.floor(Math.random()*(dest.stones[1]-dest.stones[0]+1));
   const bonusTeam=members.length>1?Math.round(stGain*0.35*(members.length-1)):0;
-  const totalStones=stGain+bonusTeam;
+  const roadStones=Number(exp.pendingStones)||0;
+  const totalStones=stGain+bonusTeam+roadStones;
   G.stones=(Number(G.stones)||0)+totalStones;
   let foodGain=0;
   if(dest.food){
@@ -17044,7 +18893,7 @@ const renderReqCard=r=>{
       <div class="exp50-av">${src?`<img src="${esc(src)}" alt="">`:esc(l.name[0])}</div>
       <div>
         <strong>${esc(l.name)} xin phép đi ${esc(r.destName)}</strong>
-        <div class="muted" style="font-size:13px">${esc(l.role)} · ${esc(l.realm)} · Dự kiến ${r.months} tháng</div>
+        <div class="muted" style="font-size:13px">${esc(l.role)} · ${esc(l.realm)} · Dự kiến ${fmtDur50(Math.max(10,Math.min(30,Number(r.days)||20)))}</div>
       </div>
     </div>
     <div class="exp50-quote">“${esc(r.quote)}”</div>
@@ -17066,9 +18915,14 @@ const expeditionView=()=>{
   const reqHtml=G.expRequests.length?G.expRequests.map(renderReqCard).join(''):'<div class="empty">Hiện chưa có đệ tử nào xin phép xuống núi lịch luyện.</div>';
   const actHtml=G.expActive.length?G.expActive.map(e=>{
     const pct=Math.max(5,Math.min(100,Math.round((1-e.daysLeft/Math.max(1,e.totalDays))*100)));
-    const mLeft=Math.max(1,Math.ceil(e.daysLeft/30));
-    const names=(e.team||[]).map(id=>getP(id)?.name).filter(Boolean).join(', ');
-    return `<div class="exp50-active"><div class="row"><strong>🧭 ${esc(e.destName)}</strong><span class="chip gold">Còn ~${mLeft} tháng</span></div><div class="muted" style="font-size:13px;margin-top:4px">Thành viên: ${esc(names)}</div><div class="exp50-bar"><i style="width:${pct}%"></i></div></div>`;
+    const dLeft=Math.max(1,Math.ceil(e.daysLeft||1));
+    const members=(e.team||[]).map(getP).filter(Boolean);
+    const avHtml=members.map(p=>{
+      const src=portraitOf(p);
+      return `<div class="v1206-exp-member">${src?`<img src="${esc(src)}" alt="${esc(p.name)}">`:`<span>${esc(String(p.name||'?')[0])}</span>`}<b>${esc(p.name)}</b></div>`;
+    }).join('');
+    const pend=Number(e.pendingStones)||0;
+    return `<div class="exp50-active"><div class="row"><strong>🧭 ${esc(e.destName)}</strong><span class="chip gold">Còn ${dLeft} ngày</span></div><div class="v1206-exp-members">${avHtml||'<span class="muted">Đang di chuyển</span>'}</div>${pend>0?`<div class="muted" style="font-size:12.5px;margin-top:4px;color:#f4d48c">💠 Chiến lợi phẩm mang theo: +${pend} linh thạch (nhận khi trở về)</div>`:''}<div class="exp50-bar"><i style="width:${pct}%"></i></div></div>`;
   }).join(''):'<div class="empty">Chưa có đội nào đang ở ngoài lịch luyện.</div>';
   const histHtml=G.expHistory.length?G.expHistory.map(h=>`<div class="log"><strong>Tháng ${Math.ceil(h.day/30)} · ${esc(h.dest)}</strong><br>${esc(h.text)}</div>`).join(''):'<p class="muted">Chưa có chuyến lịch luyện nào hoàn tất.</p>';
 
@@ -21381,7 +23235,7 @@ function runRevengeEncounter(exp, avenger, bounty){
     bounty.slainBy=avenger.name;
     bounty.slainDay=G.day||1;
     delete avenger.revengeTarget;
-    G.stones=(Number(G.stones)||0)+bounty.reward;
+    exp.pendingStones=(Number(exp.pendingStones)||0)+bounty.reward;
     G.prestige=clamp((G.prestige||10)+10);
     avenger.mood=clamp((avenger.mood||60)+18);
     avenger.karma=clamp((avenger.karma||0)+10,-100,100);
@@ -21495,8 +23349,13 @@ function triggerExpeditionEncounter(exp){
 
   if(won){
     const st=ch.stones?ri(ch.stones[0],ch.stones[1]):0;
-    if(st>0){G.stones=(Number(G.stones)||0)+st;}
-    else if(st<0){G.stones=Math.max(0,(Number(G.stones)||0)+st);}
+    if(st>0){exp.pendingStones=(Number(exp.pendingStones)||0)+st;}
+    else if(st<0){
+      const curP=Number(exp.pendingStones)||0;
+      const loss=Math.abs(st);
+      if(curP>=loss){exp.pendingStones=curP-loss;}
+      else{exp.pendingStones=0;G.stones=Math.max(0,(Number(G.stones)||0)-(loss-curP));}
+    }
     if(ch.karma>10)G.prestige=clamp((G.prestige||10)+2);
     actor.mood=clamp((actor.mood||60)+6);
     let extra='';
