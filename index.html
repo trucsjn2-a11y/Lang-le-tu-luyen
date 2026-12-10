@@ -15748,6 +15748,67 @@ try{window.render?.();}catch(_){}
 })();
 </script>
 
+
+<style id="v1211-mobile-fixes">
+/* 1. Modal luôn nổi trên thanh Thời gian (#dayBar) và thanh Nav dưới cùng */
+.modal-wrap{z-index:1000 !important}
+.toast{z-index:1100 !important}
+.gcx{z-index:1200 !important}
+
+/* 2. Căn đều nút Đan · Khí · Kinh trên thanh Nav */
+.nav button[data-tab="craft1210"] .v1211-nav-em{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:28px;height:28px;font-size:20px;line-height:1;flex:0 0 28px;
+}
+
+@media (max-width: 700px){
+  /* Modal trên mobile có khoảng đệm đáy an toàn và không bị che */
+  .modal-wrap{
+    z-index:1000 !important;
+    padding:10px 10px max(12px, env(safe-area-inset-bottom)) !important;
+    align-items:flex-end !important;
+  }
+  .modal{
+    max-height:86dvh !important;
+    padding:16px 14px max(18px, env(safe-area-inset-bottom)) !important;
+  }
+  .modal .actions{
+    position:sticky !important;
+    bottom:0 !important;
+    z-index:5 !important;
+    margin-top:14px !important;
+    padding:10px 0 4px !important;
+    background:#172330 !important;
+  }
+
+  /* Thanh Nav dưới cùng: căn đều icon trên, chữ dưới */
+  .nav button[data-tab="craft1210"] .v1211-nav-em{
+    width:26px;height:26px;font-size:20px;flex:0 0 26px;
+  }
+
+  /* Thẻ Quan hệ đồng môn gọn gàng, không tràn mép phải */
+  .v1208-rel-card{padding:10px !important}
+  .v1208-rel-pair{gap:5px !important}
+  .v1208-rel-p{gap:5px !important;min-width:0 !important;flex:1 1 0 !important}
+  .v1208-rel-av{width:34px !important;height:34px !important;flex:0 0 34px !important;font-size:14px !important}
+  .v1208-rel-name{font-size:12.5px !important}
+  .v1208-rel-role{font-size:10.5px !important}
+  .v1208-rel-mid{padding:2px 6px !important;font-size:10.5px !important;flex:0 0 auto !important}
+}
+</style>
+<script id="v1211-mobile-fixes-js">
+(()=>{
+  const fixBtn=()=>{
+    const b=document.querySelector('.nav button[data-tab="craft1210"]');
+    if(b && !b.querySelector('.v1211-nav-em')){
+      b.innerHTML='<span class="v1211-nav-em">⚗️</span><span>Đan · Khí · Kinh</span>';
+    }
+  };
+  fixBtn();
+  setTimeout(fixBtn, 200);
+})();
+</script>
+
 </body>
 <style id="v94-rich-dialogue-style">
 .dlg-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:4px 0 3px}
