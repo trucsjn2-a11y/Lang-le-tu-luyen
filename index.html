@@ -13275,15 +13275,19 @@ try{window.render()}catch(e){}
 
  // Hook vào window.advance để tự chạy mỗi khi qua tháng
  function hookAdvance(){
+  if(window.__v1046AdvanceHooked) return;
   if(typeof window.advance !== 'function' || window.advance.__v1046) return;
+  window.__v1046AdvanceHooked = true;
   const prevAdvance = window.advance;
   const wrapped = function(n){
-   const months = Math.max(1, Number(n) || 1);
+   const d0 = Number(window.G && window.G.day) || 1;
    const res = prevAdvance.apply(this, arguments);
    try{
-    const steps = Math.min(months, 12);
+    /* v51: chỉ trả thu nhập khi thật sự qua ranh giới tháng (30 ngày), không trả mỗi lần advance */
+    const d1 = Number(window.G && window.G.day) || d0;
+    const steps = Math.min(12, Math.max(0, Math.floor((d1 - 1) / 30) - Math.floor((d0 - 1) / 30)));
     for(let i = 0; i < steps; i++) processMonthlyStoneIncome();
-    if(typeof window.render === 'function') window.render();
+    if(steps > 0 && typeof window.render === 'function') window.render();
    }catch(e){ console.warn('v1046 monthly stone error:', e); }
    return res;
   };
@@ -14696,7 +14700,7 @@ const prevRender1207=window.render;
 if(typeof prevRender1207==='function'){
   window.render=function(){
     const r=prevRender1207.apply(this,arguments);
-    try{cleanupUI1207();}catch(_){}
+    try{if(!window.__c1207){window.__c1207=1;requestAnimationFrame(()=>{window.__c1207=0;try{cleanupUI1207()}catch(_){}})}}catch(_){}
     return r;
   };
 }
@@ -28104,7 +28108,7 @@ function processQiDeviation(p, ph, d1221, days){
       // Nếu đang bị thương nặng hoặc tầng quá thấp, tỷ lệ nhỏ đạo tiêu thân vẫn
       const fatalChance=(Number(p.npcLife?.health)??100)<=22 ? 0.14 : 0.03;
       if(living().length>2 && Math.random()<fatalChance){
-        p.alive=false;
+        p.alive=false;p.dead=true;p.deathDay=Number(window.G?.day)||0;p.deathCause='Tẩu Hỏa Nhập Ma';
         window.log?.(`💥🩸 TẨU HỎA NHẬP MA! ${p.name} (${oldRealm}) kinh mạch đứt đoạn, đạo tâm sụp đổ và vẫn lạc ngay tại tĩnh thất!`);
         window.toast?.(`💥 ${p.name} Tẩu Hỏa Nhập Ma vẫn lạc!`);
       }else{
@@ -28185,7 +28189,7 @@ function triggerVendettaChain(days){
         // Nếu cừu hận quá cao (>= 65) hoặc thể lực chạm đáy, tỷ lệ vẫn lạc cao hơn
         const lethalProb=(h.hatred>=65 ? 0.45 : 0.22);
         if(living().length>2 && Math.random()<lethalProb){
-          avenger.alive=false;
+          avenger.alive=false;avenger.dead=true;avenger.deathDay=Number(G.day)||0;avenger.deathCause='Ngã xuống khi truy đuổi kẻ thù';
           h.hatred=clamp(h.hatred+10);
           window.log?.(`🪦⚔️ Truy sát thảm khốc! ${avenger.name} giao chiến với ${v.foeName} nhưng bất lợi, đạo tiêu thân vẫn! Cừu hận tông môn dâng cao.`);
 
@@ -28295,3 +28299,613 @@ try{ensureHarshState();}catch(_){}
 })();
 </script>
 
+<style id="v1300-style">
+.ms-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0 14px}
+.ms-bar .btn.on{background:linear-gradient(135deg,#e2c68f,#b8964f);color:#1b1408;border-color:#b8964f}
+.ms-card{border:1px solid var(--line,#2b3b4d);border-radius:12px;background:linear-gradient(135deg,#1b2836,#141c26);padding:14px;margin:0 0 12px}
+.ms-card h3{margin:0 0 4px;color:var(--gold,#d9b56d);font-size:17px}
+.ms-card .ms-sub{color:var(--muted,#9baabd);font-size:12px;margin-bottom:8px}
+.ms-ch{border-left:3px solid #3a4b5f;margin:6px 0;padding:4px 0 4px 10px;font-size:13px;line-height:1.55}
+.ms-ch b{color:var(--cream,#eee6d3)}
+.ms-ch.great{border-color:#e2c68f}.ms-ch.good{border-color:#80bd98}.ms-ch.mixed{border-color:#85b6d8}
+.ms-ch.bad{border-color:#d9a05b}.ms-ch.dead{border-color:#d87970}.ms-ch.info{border-color:#5a6a7e}
+.ms-ch small{display:block;color:var(--muted,#9baabd)}
+.ms-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.ms-pill{display:inline-block;padding:2px 8px;border:1px solid #62543c;border-radius:20px;font-size:11px;color:#e2c68f;margin-right:6px}
+.ms-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.ms-mini{border:1px solid var(--line,#2b3b4d);border-radius:10px;padding:8px 10px;background:#121a24;font-size:12px;line-height:1.5}
+.ms-mini b{color:var(--cream,#eee6d3)}
+.ms-star{color:#e2c68f;letter-spacing:1px}
+.ms-bad{color:#d87970}
+</style>
+<script id="v1300-main-stories">
+(function(){
+'use strict';
+if(window.__v1300)return;window.__v1300=1;
+
+/* ===== v1300: Độ main & truyện nhiều chặng =====
+   Sơn môn hòa nhã; thế giới bên ngoài thì không: kỳ ngộ, vả mặt, cứu người, chiến loạn, kiếp nạn.
+   Người có "khí vận" (hạt giống số phận v1200) có thể được chọn làm main và bước vào một bộ truyện
+   thể loại manhua ngẫu nhiên. Mỗi chặng giải quyết tự động; chưởng môn chỉ có thể ngầm giúp hoặc triệu hồi.
+   Nhân vật có thể bị thương, thất bại, và chết ở ngoài. */
+
+const rnd=Math.random;
+const ri=(a,b)=>a+Math.floor(rnd()*(b-a+1));
+const pick=a=>a[Math.floor(rnd()*a.length)];
+const cl=(v,a=0,b=100)=>Math.max(a,Math.min(b,v));
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const okG=()=>!!(window.G&&Array.isArray(window.G.people));
+function wpick(items,wf){
+  let tot=0;const ws=items.map(i=>{const w=Math.max(0,wf(i));tot+=w;return w});
+  if(tot<=0)return pick(items);
+  let r=rnd()*tot;for(let i=0;i<items.length;i++){r-=ws[i];if(r<=0)return items[i]}
+  return items[items.length-1];
+}
+
+/* ---------- Cảnh giới (chỉ dùng 26 bậc đầu, trùng khớp mọi danh sách trong game) ---------- */
+const LADDER=['Luyện Khí tầng 1','Luyện Khí tầng 2','Luyện Khí tầng 3','Luyện Khí tầng 4','Luyện Khí tầng 5','Luyện Khí tầng 6','Luyện Khí tầng 7','Luyện Khí tầng 8','Luyện Khí tầng 9','Luyện Khí đỉnh phong','Trúc Cơ sơ kỳ','Trúc Cơ trung kỳ','Trúc Cơ hậu kỳ','Trúc Cơ đỉnh phong','Kim Đan sơ kỳ','Kim Đan trung kỳ','Kim Đan hậu kỳ','Kim Đan đỉnh phong','Nguyên Anh sơ kỳ','Nguyên Anh trung kỳ','Nguyên Anh hậu kỳ','Nguyên Anh đỉnh phong','Hóa Thần sơ kỳ','Hóa Thần trung kỳ','Hóa Thần hậu kỳ','Hóa Thần đỉnh phong'];
+function realmIdx(p){
+  const r=String(p.realm||'').trim();
+  let i=LADDER.indexOf(r);if(i>=0)return i;
+  const base=['Luyện Khí','Trúc Cơ','Kim Đan','Nguyên Anh','Hóa Thần'];
+  const starts=[0,10,14,18,22];
+  const b=base.findIndex(x=>r.indexOf(x)===0);
+  if(b<0)return 10;
+  return starts[b]+(/hậu/.test(r)?2:/trung/.test(r)?1:/đỉnh/.test(r)?3:0);
+}
+function raiseRealm(p,steps){
+  const i=realmIdx(p),j=Math.min(25,i+steps);
+  if(j>i){p.realm=LADDER[j];return true}
+  return false;
+}
+
+/* ---------- Kho nguyên liệu truyện ---------- */
+const PLACE=['Hắc Phong Cốc','trấn Thanh Vân','đầm Vọng Nguyệt','ải Thạch Lĩnh','Cổ Miếu Tàn Nguyệt','rừng Vạn Mộc','thành Lạc Hà','bến đò Tây Giang','núi Bạch Cốt','phường thị Kim Lăng','vách đá Đoạn Hồn','thôn Hạnh Hoa','Huyền Băng Nguyên','sa mạc Xích Sa','hang Long Du','chợ đêm Ngân Câu','dãy Thiên Khuyết','suối Lưu Ly','đảo Vô Danh','thành quan Bắc Khuyết','bí cảnh Phong Vân','quán trọ Độc Mộc'];
+const FOE=['một toán sơn tặc','con yêu hổ ba đuôi','một tà tu áo đen','đội truy sát của một thế gia','thủ vệ cổ trận','lão ma Huyết Y','bầy sói tuyết','một con giao long non','kẻ cướp đan dược','hai sát thủ bịt mặt','tà linh dưới đầm','một kiếm khách phản bội','đạo sĩ giả danh','bầy rết khổng lồ','ma tu hút linh khí','con rối cổ đại'];
+const MENTOR=['một lão ẩn sĩ không rõ danh tính','tàn hồn trong chiếc nhẫn cũ','bà lão bán trà bên đường','một kiếm khách mù','vị nữ đan sư tuổi xế chiều','một vị tăng nhân áo vải','lão thợ rèn câm','một cô gái trẻ lạ mặt','giọng nói vang trong đầu','một vị trưởng lão đã thoái ẩn'];
+const ITEM=['chiếc nhẫn cũ phủ rêu','cuốn sách rách nửa','viên đan dược lạ','thanh kiếm gãy còn sót ánh sáng','mảnh ngọc khắc phù văn','hạt giống linh thảo hiếm','chiếc la bàn chỉ sai hướng','chiếc chuông đồng nhỏ','bình ngọc đựng giọt sương','tấm bản đồ cổ nhàu nát','chiếc mặt nạ gỗ sần sùi','sợi dây đỏ không đứt','con rối nhỏ biết cử động','bình rượu ủ ngàn năm'];
+const SKILL=['kiếm quyết','thân pháp','khống hỏa thuật','phù lục','trận pháp cơ bản','hô hấp pháp','dịch cân kinh','thủ ấn cổ','phi đao thuật','linh nhãn','khúc nhạc trấn tâm','thuật bắt mạch','khinh công','đan quyết'];
+const RIVAL=['thiếu chủ nhà họ Triệu','một đệ tử nội môn Huyền Thiên Tông','kiếm tu họ Mạc','thiên kim nhà họ Liễu','đồ đệ của một đại trưởng lão','gã cầm quạt áo gấm','nữ tử mang kiếm đỏ','thiếu niên được gọi là kỳ tài','một sư huynh ở tông lân cận','cô gái bịt mắt dùng roi','kẻ luôn đi cùng hai hộ vệ','người mang biệt hiệu Bạch Diện'];
+
+/* ---------- Thể loại manhua ---------- */
+/* beats: chuỗi chặng; cruel: hệ số chết chóc; ep: danh hiệu khi hoàn thành */
+const GENRES=[
+ {id:'phevat',name:'Phế vật nghịch tập',cruel:1,ep:'Kẻ nghịch tập',
+  hook:'{n} từng bị người ngoài tông gọi là phế vật. Nuốt xuống nỗi uất nghẹn, {n} xuống núi, quyết xem thiên hạ rộng đến đâu. Điểm dừng đầu tiên: {place}.',
+  beats:['khoi','khinh','kyngo','hocnghe','hiem','dotpha','danhtieng','ket']},
+ {id:'laogia',name:'Lão gia gia trong nhẫn',cruel:1,ep:'Người giữ chiếc nhẫn cũ',
+  hook:'{n} nhặt được {item} bên đường ở {place}. Đêm đó, từ trong vang lên một giọng nói già nua: "Tiểu tử, ngươi có muốn học thứ ta biết?"',
+  beats:['khoi','kyngo','hocnghe','hiem','dotpha','danhtieng','hiem','ket']},
+ {id:'hethong',name:'Hệ thống thức tỉnh',cruel:.9,ep:'Người được chọn',
+  hook:'Một sáng thức dậy ở {place}, {n} nghe giọng nói lạ vang trong đầu: "Chủ nhân, nhiệm vụ đầu tiên đã được phát." {n} tưởng mình nghe nhầm, cho đến khi bảng nhiệm vụ hiện ra.',
+  beats:['khoi','kyngo','hocnghe','hiem','dotpha','cuu','danhtieng','ket']},
+ {id:'trungsinh',name:'Trùng sinh sửa mệnh',cruel:1,ep:'Kẻ sống hai đời',
+  hook:'{n} tỉnh dậy sau một giấc mộng dài, nhớ ra cả một kiếp trước đầy hối tiếc. Kiếp này chỉ muốn đi con đường khác, bắt đầu từ {place}.',
+  beats:['khoi','tan','kyngo','hiem','nhan','dotpha','kiep','ket']},
+ {id:'thienkieu',name:'Thiên kiêu tranh phong',cruel:.9,ep:'Thiên kiêu mới nổi',
+  hook:'Thế hệ trẻ khắp vùng đang vươn lên, đại hội ở {place} sắp mở. {n} bị cuốn vào cuộc so tài giữa các thiên kiêu mà chưa kịp chuẩn bị.',
+  beats:['khoi','danhtieng','kyngo','hocnghe','danhtieng','hiem','dotpha','ket']},
+ {id:'hongtran',name:'Hồng trần sát khí',cruel:1.6,ep:'Kẻ đi qua máu lửa',
+  hook:'{n} đi qua những vùng chiến loạn, nơi mạng người rẻ như cỏ rác, bắt đầu từ {place}. Không ai ngoài kia hỏi {n} đến từ tông môn nào.',
+  beats:['khoi','tan','hiem','cuu','tan','kiep','dotpha','ket']},
+ {id:'tinhkiep',name:'Tình kiếp',cruel:.9,ep:'Người mang tình kiếp',
+  hook:'Một lá thư từ cố nhân kéo {n} về chuyện cũ chưa dứt. Người hẹn gặp ở {place}, nhưng {n} không biết đó là ơn hay oán.',
+  beats:['khoi','nhan','hiem','nhan','kiep','dotpha','ket']},
+ {id:'laptong',name:'Khai tông lập phái',cruel:.8,ep:'Người khai tông',
+  hook:'Đi ngang vùng đất hoang ở {place}, {n} đứng lặng hồi lâu, tự nhủ nếu dựng được một mái nhà nơi đây thì cũng đáng.',
+  beats:['khoi','cuu','kyngo','hiem','nhan','danhtieng','ket']},
+ {id:'hanhy',name:'Hành y cứu thế',cruel:1,ep:'Y giả hành thế',
+  hook:'{n} xách hòm thuốc đi qua những vùng dịch bệnh, cứu được ai hay người ấy. Chặng đầu là {place}, nơi người ta đã đóng cửa không dám bước ra.',
+  beats:['khoi','cuu','tan','hocnghe','cuu','hiem','dotpha','ket']},
+ {id:'dichtich',name:'Di tích cổ hiện thế',cruel:1.3,ep:'Người từ di tích trở về',
+  hook:'Tin đồn về một di tích cổ vừa lộ ra ở {place} lan khắp các tông môn. {n} lặng lẽ lên đường, không dám nói với ai mình mong điều gì.',
+  beats:['khoi','hocnghe','hiem','kyngo','hiem','kiep','dotpha','ket']}
+];
+const GBY={};GENRES.forEach(g=>GBY[g.id]=g);
+
+/* ---------- Các chặng: lethal = xác suất nền dẫn tới tử vong khi thất bại ---------- */
+const BEAT={
+ khoi:{icon:'🚪',lethal:0,title:['Hạ sơn','Bước chân đầu tiên','Rời cổng núi']},
+ khinh:{icon:'😤',lethal:0,title:['Bị khinh thường ở {place}','Ánh mắt coi rẻ','Lời chế giễu ở {place}'],
+  great:['{n} bị {rival} chế nhạo ở {place}, lặng lẽ đáp trả bằng một chiêu khiến cả đám im bặt. Từ đó không ai gọi {n} là phế vật nữa.','Người ở {place} cười nhạo {n} là kẻ vô dụng, vài ngày sau chính họ phải lùi lại nhường đường.'],
+  good:['{n} nuốt giận trước lời giễu của {rival}, đêm đó âm thầm luyện {skill} đến khuya. Sáng ra, tiếng cười nhạo ít hẳn.','Bị {rival} chặn đường ở {place}, {n} không cãi, chỉ đáp bằng vài câu bình thản khiến đối phương hụt hơi.'],
+  mixed:['{n} bị {rival} làm nhục trước đám đông ở {place}, chỉ siết chặt nắm tay mà không đáp trả.'],
+  bad:['{n} bị {rival} đánh gãy xương sườn vì dám cãi lại ở {place}, phải nằm dưỡng thương nhiều ngày, lòng uất nghẹn.']},
+ kyngo:{icon:'✨',lethal:0,title:['Cơ duyên ở {place}','Nhặt được {item}','Một cuộc gặp lạ'],
+  great:['Ở {place}, {n} vô tình có được {item}; bên trong là một đoạn truyền thừa của {mentor}.','{n} lạc vào một hốc đá ở {place}, thấy {item} nằm lặng giữa đống tro. Khi chạm vào, cả người như được tắm trong ánh sáng.'],
+  good:['{n} nhặt được {item} ở {place}, chưa rõ công dụng nhưng linh khí rất lạ.','Một người lạ để lại {item} cho {n} ở {place} rồi biến mất, không nói tên.'],
+  mixed:['{n} tìm thấy {item} nhưng bị {foe} để mắt tới, phải giấu kỹ và đi đường vòng.'],
+  bad:['{item} hóa ra là mồi bẫy; {n} thoát thân với vết thương và trắng tay.']},
+ hocnghe:{icon:'📿',lethal:0,title:['Học nghệ cùng {mentor}','Khổ luyện {skill}','Những ngày gian khổ'],
+  great:['Dưới sự chỉ dạy của {mentor}, {n} ngộ ra {skill} chỉ sau một đêm khiến người dạy cũng sững sờ.'],
+  good:['{mentor} bắt {n} luyện {skill} suốt nhiều ngày, mệt rã rời nhưng tiến bộ thấy rõ.','Mỗi sáng sớm {n} lên đỉnh núi luyện {skill}; cuối tháng, đường nét đã khác hẳn.'],
+  mixed:['{n} học {skill} chậm hơn kỳ vọng, {mentor} chỉ thở dài rồi bảo tiếp tục.'],
+  bad:['{n} luyện {skill} quá sức, kinh mạch tổn thương, buộc phải nghỉ ngơi.']},
+ hiem:{icon:'⚔️',lethal:.32,title:['Nguy hiểm ở {place}','Đối mặt {foe}','Một đêm chạy trốn'],
+  great:['Giữa {place}, {n} đối mặt {foe}, dùng {skill} xoay chuyển thế trận và thu về chiến lợi phẩm.'],
+  good:['{n} đánh lui {foe} ở {place}, chỉ bị thương nhẹ.','Bị {foe} chặn đường ở {place}, {n} bình tĩnh tìm ra sơ hở và thoát thân.'],
+  mixed:['{n} thoát khỏi {foe} ở {place} trong gang tấc, bỏ lại không ít đồ đạc.'],
+  bad:['{foe} đánh {n} trọng thương ở {place}; {n} trốn vào hang núi dưỡng thương nhiều ngày, tu vi sụt giảm.'],
+  dead:['{n} ngã xuống ở {place} dưới tay {foe}. Không ai ở sơn môn kịp biết, chỉ còn lại một mảnh ngọc bội nằm giữa bùn đất.','{n} bị {foe} truy sát đến cùng ở {place}. Con đường tu đạo dừng lại ở đó.']},
+ danhtieng:{icon:'🏆',lethal:.12,title:['Tỷ thí ở {place}','Đối đầu {rival}','Danh tiếng vang xa'],
+  great:['Ở {place}, {n} đánh bại {rival} trước mắt hàng nghìn người, tên tuổi vang khắp một vùng.'],
+  good:['{n} thắng sít sao {rival} ở {place}, được vài thế lực để ý.'],
+  mixed:['{n} hòa với {rival} ở {place}; hai bên cúi chào nhau rồi đường ai nấy đi.'],
+  bad:['{n} thua {rival} thảm bại ở {place}, mất mặt nhưng giữ được mạng.'],
+  dead:['Trận đấu với {rival} ở {place} vượt ngoài quy củ; {n} bị đánh trúng chỗ hiểm, không qua khỏi.']},
+ nhan:{icon:'🌸',lethal:0,title:['Gặp người ở {place}','Một tri kỷ','Nhân duyên trên đường'],
+  great:['{n} gặp một người tri âm ở {place}, hai người cùng nhau đi qua mưa gió, lòng cả hai đều nhẹ đi.'],
+  good:['{n} kết bạn với một lữ khách ở {place}, cùng nhau đi một đoạn đường dài.'],
+  mixed:['{n} có chút rung động với một người ở {place}, nhưng cả hai đều không dám nói.'],
+  bad:['{n} bị một người từng tin cậy ở {place} phụ lòng, tâm trạng sa sút nhiều ngày.']},
+ kiep:{icon:'⚡',lethal:.38,title:['Kiếp nạn ở {place}','Tâm ma','Thiên kiếp'],
+  great:['Giữa cơn tâm ma ở {place}, {n} nhìn thấu bản tâm, vượt qua kiếp nạn nhẹ nhàng như tỉnh một giấc.'],
+  good:['{n} vượt qua kiếp nạn sau ba ngày ba đêm, kiệt sức nhưng tâm cảnh sáng rõ.'],
+  mixed:['{n} chật vật vượt qua kiếp nạn, đánh đổi một phần tu vi.'],
+  bad:['{n} bị tâm ma quật ngã, hôn mê nhiều ngày ở {place}.'],
+  dead:['Thiên kiếp giáng xuống ở {place}, {n} không chống đỡ nổi, thân hình tan thành tro bụi theo gió.','Tâm ma nuốt trọn {n} trong đêm dài ở {place}. Sáng hôm sau chỉ còn tiếng gió.']},
+ dotpha:{icon:'🌀',lethal:.03,title:['Đột phá ở {place}','Bình cảnh nới lỏng','Ngộ đạo'],
+  great:['Linh khí quanh {place} cuộn trào, {n} đột phá liền một mạch, khí thế khác hẳn.'],
+  good:['{n} tìm thấy cảm ngộ ở {place}, đột phá thuận lợi.'],
+  mixed:['{n} đứng ở ngưỡng bình cảnh nhiều ngày ở {place}, cuối cùng vẫn chưa phá nổi.'],
+  bad:['{n} nóng vội đột phá, linh lực rối loạn, phải dừng lại điều tức.'],
+  dead:['{n} cố đột phá giữa lúc linh lực rối loạn ở {place}, kinh mạch vỡ nát.']},
+ cuu:{icon:'🤲',lethal:.05,title:['Cứu người ở {place}','Một việc thiện','Lòng người ở {place}'],
+  great:['{n} cứu cả một thôn ở {place} khỏi {foe}; dân làng thắp hương cầu bình an cho {n} nhiều ngày sau đó.'],
+  good:['{n} giúp một cụ già qua cơn bệnh ở {place}, nhận lại một giỏ trái cây và vài lời chúc.'],
+  mixed:['{n} cứu được một nửa số người ở {place}; nửa còn lại không kịp.'],
+  bad:['{n} đến muộn ở {place}; {foe} đã đi qua, chỉ còn tro tàn và tiếng khóc.'],
+  dead:['{n} che chắn cho dân làng ở {place} trước {foe}, ngã xuống khi người cuối cùng vừa chạy thoát.']},
+ tan:{icon:'🥀',lethal:0,title:['Cảnh tàn khốc ở {place}','Thế gian không hiền','Máu và tro'],
+  great:['{n} chứng kiến {foe} tàn sát cả một trấn ở {place}, lặng người rất lâu rồi âm thầm chôn cất từng người một.'],
+  good:['{n} đi qua {place} sau một trận chiến loạn, thấy những đứa trẻ co ro bên đống tro, bèn chia hết lương khô.'],
+  mixed:['{n} đứng nhìn {foe} bắt người ở {place} mà chưa đủ sức can thiệp, lòng nặng trĩu.'],
+  bad:['{n} thấy người mình vừa kết bạn ở {place} bị {foe} hại ngay trước mắt, mà bất lực không làm gì được.']},
+ ket:{icon:'📜',lethal:0,title:['Khép lại hành trình','Kết cục','Trang cuối']}
+};
+const ENDS={
+ ve:{label:'Trở về sơn môn',text:['{n} trở về sơn môn sau hành trình dài, mang theo một câu chuyện và đôi mắt già dặn hơn trước.','{n} lặng lẽ bước qua cổng núi vào một buổi chiều, mọi người trong tông ùa ra đón.']},
+ lap:{label:'Lập tông riêng',text:['{n} dựng một tiểu tông ở {place} và gửi thư báo tin: "Đường này con tự đi tiếp. Xin chưởng môn đừng lo."']},
+ an:{label:'Ẩn cư',text:['{n} chọn ẩn cư ở {place}, chỉ gửi lại sơn môn một chiếc ấm trà cũ kèm một dòng chữ: "Đã mệt. Xin cảm ơn."']},
+ di:{label:'Tiếp tục lên đường',text:['{n} để lại một lá thư ngắn rồi tiếp tục đi. Chân trời còn rộng lắm, và {n} chưa muốn dừng.']}
+};
+const OUTCOME_ICON={great:'🌟',good:'🟢',mixed:'🔹',bad:'🟠',dead:'🕯️',info:'📖',saved:'🌙'};
+const OUTCOME_TONE={great:'great',good:'good',mixed:'mixed',bad:'bad',dead:'dead',info:'info',saved:'mixed'};
+
+/* ---------- Trạng thái ---------- */
+function S(){
+  const G=window.G;
+  if(!G.ms||G.ms.v!==1)G.ms={v:1,stories:[],fallen:[],cruel:1,nextPick:(G.day||1)+ri(6,14),nextId:1,lastDay:null};
+  return G.ms;
+}
+function person(id){return window.G.people.find(p=>p.id===id)}
+function fateOf(p){try{return window.DestinySeed?window.DestinySeed.fate(p):0}catch(e){return 0}}
+function relVal(a,b){
+  const r=(window.G.relations||[]).find(x=>(x.a===a&&x.b===b)||(x.a===b&&x.b===a));
+  return r?(Number(r.value)||0):0;
+}
+function remember(p,text){
+  if(!Array.isArray(p.behaviorLog))p.behaviorLog=[];
+  if(!Array.isArray(p.profileEvents))p.profileEvents=[];
+  const line=`Ngày ${window.G.day}: ${text}`;
+  p.behaviorLog.unshift(line);p.behaviorLog=p.behaviorLog.slice(0,8);
+  p.profileEvents.push(line);p.profileEvents=p.profileEvents.slice(-10);
+}
+const mood=(p,d)=>{if(Number.isFinite(p.mood))p.mood=cl(p.mood+d)};
+const amb=(p,d)=>{if(Number.isFinite(p.ambition))p.ambition=cl(p.ambition+d)};
+function say(s){if(typeof window.log==='function'){try{window.log(s)}catch(e){}}}
+function toast(s){if(typeof window.toast==='function'){try{window.toast(s)}catch(e){}}}
+function fill(t,p,c){
+  return String(t).replace(/\{(\w+)\}/g,(m,k)=>k==='n'?p.name:(c&&c[k]!=null?c[k]:m));
+}
+
+/* ---------- Chọn main ---------- */
+function eligible(p){
+  if(!p||p.alive===false||p.mainAway)return false;
+  if(typeof window.isAwayFromSect==='function'&&window.isAwayFromSect(p))return false;
+  if(/hậu duệ|trẻ nhỏ|thiếu nhi/i.test(String(p.role||'')))return false;
+  if(Number.isFinite(p.ageYears)&&p.ageYears<16)return false;
+  return true;
+}
+function maxActive(){
+  const n=window.G.people.filter(p=>p.alive!==false).length;
+  return n>=14?3:n>=7?2:1;
+}
+function genreFor(p){
+  const t=p.seed&&p.seed.temper;
+  const asp=p.seed&&p.seed.aspire&&p.seed.aspire.id;
+  const boost={
+    pride:['thienkieu','phevat'],brave:['hongtran','thienkieu','phevat'],careful:['dichtich','laogia'],
+    harmony:['hanhy','tinhkiep','laptong'],loyal:['laptong','hongtran'],solitary:['laogia','dichtich','hongtran'],
+    justice:['hongtran','laptong'],jealous:['tinhkiep','phevat']
+  }[t]||[];
+  const abyAsp={dan:['hanhy'],chualanh:['hanhy'],thienha:['dichtich'],tran:['dichtich'],kiem:['thienkieu'],nguoithan:['tinhkiep'],trikhi:['tinhkiep']}[asp]||[];
+  return wpick(GENRES,g=>1+(boost.includes(g.id)?2:0)+(abyAsp.includes(g.id)?2:0));
+}
+function startStory(p){
+  const G=window.G,ms=S();
+  if(window.DestinySeed)try{window.DestinySeed.ensure(p)}catch(e){}
+  const g=genreFor(p);
+  const beats=g.beats.slice();
+  /* biến thể độ dài: có thể bớt một chặng giữa hoặc lặp thêm một chặng nguy hiểm */
+  if(beats.length>6&&rnd()<.4){const i=ri(2,beats.length-3);beats.splice(i,1)}
+  if(rnd()<.25){const i=beats.lastIndexOf('hiem');if(i>0)beats.splice(i,0,'hiem')}
+  const story={
+    id:ms.nextId++,pid:p.id,name:p.name,genre:g.id,startDay:G.day,realm0:p.realm,
+    beats,ch:1,due:G.day+ri(6,12),status:'active',nudged:false,warned:false,score:0,
+    pal:{mentor:pick(MENTOR),rival:pick(RIVAL),item:pick(ITEM),skill:pick(SKILL)},
+    chapters:[]
+  };
+  p.mainAway=true;p.missionActive=true;
+  const place=pick(PLACE);
+  const text=fill(g.hook,p,{place,item:story.pal.item});
+  story.chapters.push({ch:0,day:G.day,beat:'khoi',title:'Hạ sơn',text,tone:'info',icon:BEAT.khoi.icon,place});
+  ms.stories.unshift(story);
+  const f=p.seed&&p.seed.fortune;if(f&&f.tier>0)f.bloomed=true;
+  say(`🌠 Thiên cơ chuyển động: ${p.name} bước vào truyện «${g.name}». Đồng môn tiễn ra tận cổng núi.`);
+  remember(p,`Hạ sơn bắt đầu hành trình «${g.name}». Đồng môn tiễn ra cổng núi.`);
+  say(`📖 ${text}`);
+  return story;
+}
+function tryPick(){
+  const G=window.G,ms=S();
+  const active=ms.stories.filter(s=>s.status==='active');
+  if(active.length>=maxActive())return;
+  const alive=G.people.filter(p=>p.alive!==false);
+  if(alive.length<3)return;
+  const cands=alive.filter(eligible);
+  if(!cands.length)return;
+  const p=wpick(cands,q=>{
+    let w=3+fateOf(q)*1.1+(Number(q.ambition)||40)*.2;
+    const f=q.seed&&q.seed.fortune;
+    if(f&&f.tier>0&&!f.bloomed&&Number.isFinite(f.bloomAt)&&G.day>=f.bloomAt)w+=70;
+    const done=ms.stories.filter(s=>s.pid===q.id&&s.status!=='active');
+    if(done.some(s=>G.day-(s.endDay||0)<240))w*=.15;
+    else if(done.length)w*=.5;
+    return w;
+  });
+  if(p)startStory(p);
+}
+
+/* ---------- Giải quyết chặng ---------- */
+function outcomeFor(story,p,beat){
+  const ms=S();
+  const g=GBY[story.genre]||{cruel:1};
+  const fate=fateOf(p);
+  const amb0=Number(p.ambition)||50;
+  let s=.5+(amb0-50)/300+fate/450+(story.nudged?.16:0)+Math.min(.08,story.score*.01);
+  if(Number.isFinite(p.mood))s+=(p.mood-60)/500;
+  const v=s+(rnd()*.7-.35);
+  const out=v>=.9?'great':v>=.6?'good':v>=.4?'mixed':'bad';
+  const lethal=BEAT[beat].lethal||0;
+  const mult={bad:1,mixed:.35,good:.1,great:0}[out];
+  if(lethal>0&&mult>0){
+    let pd=lethal*(g.cruel||1)*ms.cruel*mult;
+    if(story.nudged)pd*=.4;
+    pd*=Math.max(.5,1.15-realmIdx(p)/40);
+    if(rnd()<pd){
+      /* có thể được "bàn tay vô hình" che chở */
+      let save=0;
+      if(story.nudged)save+=.55;
+      if(fate>=70)save+=.35;
+      if(rnd()<save)return 'saved';
+      return 'dead';
+    }
+  }
+  return out;
+}
+function applyEffects(story,p,beat,out){
+  const G=window.G;
+  const mul=out==='great'?1:out==='good'?.7:0;
+  if(out==='great'){mood(p,8);amb(p,2)}
+  else if(out==='good'){mood(p,4)}
+  else if(out==='mixed'){mood(p,-1)}
+  else if(out==='bad'){mood(p,-7);story.due+=4}
+  else if(out==='saved'){mood(p,-3);story.due+=3}
+  if((out==='great'||out==='good')&&(beat==='kyngo'||beat==='danhtieng'||beat==='hiem'||beat==='cuu')){
+    G.stones=(Number(G.stones)||0)+Math.round(ri(8,35)*(mul||1));
+  }
+  if(beat==='dotpha'&&(out==='great'||out==='good')){
+    raiseRealm(p,out==='great'&&rnd()<.35?2:1);
+  }
+  if(beat==='hocnghe'&&(out==='great'||out==='good'))amb(p,2);
+  if(beat==='kyngo'&&out==='great')amb(p,3);
+  if(beat==='tan'){mood(p,-8);amb(p,3)}
+  if(beat==='cuu'&&(out==='great'||out==='good'))G.prestige=cl((Number(G.prestige)||0)+1);
+  if(beat==='danhtieng'&&out==='great')G.prestige=cl((Number(G.prestige)||0)+1);
+  story.score+=({great:3,good:2,mixed:1,bad:-1,saved:0}[out]||0);
+}
+function killOff(story,p,cause,place){
+  const G=window.G,ms=S();
+  p.alive=false;p.dead=true;p.deathDay=G.day;p.deathCause=cause;
+  p.mainAway=false;p.missionActive=false;
+  G.morale=cl((Number(G.morale)||0)-4);
+  G.people.forEach(q=>{
+    if(q===p||q.alive===false)return;
+    const r=relVal(p.id,q.id);
+    mood(q,r>35?-10:r>10?-5:-2);
+  });
+  let gift=0;
+  if(rnd()<.5){gift=ri(10,40);G.stones=(Number(G.stones)||0)+gift}
+  ms.fallen.unshift({id:p.id,name:p.name,day:G.day,cause,genre:story?story.genre:null,realm:p.realm,place:place||'',gift});
+  ms.fallen=ms.fallen.slice(0,60);
+  say(`🕯️ ${p.name} đã ngã xuống bên ngoài${place?` (${place})`:''}. Sơn môn lặng đi một lúc lâu.${gift?` Một người lạ mang di vật của ${p.name} về, trị giá ${gift} linh thạch.`:''}`);
+  toast(`🕯️ ${p.name} đã ngã xuống bên ngoài.`);
+}
+function resolve(story,p){
+  const G=window.G;
+  const beat=story.beats[story.ch];
+  if(beat==='ket')return finish(story,p);
+  const g=GBY[story.genre],def=BEAT[beat];
+  const ctx={place:pick(PLACE),foe:pick(FOE),mentor:story.pal.mentor,rival:story.pal.rival,item:story.pal.item,skill:story.pal.skill};
+  const out=outcomeFor(story,p,beat);
+  let tone=OUTCOME_TONE[out]||'info',text;
+  if(out==='saved'){
+    text=fill(pick(['{n} lẽ ra đã chết ở {place}, nhưng một luồng khí lạ từ phương xa che chở, đẩy lui nhát chí mạng. Không ai hiểu vì sao.','Giữa lúc cận kề cái chết ở {place}, {n} thấy một bàn tay vô hình kéo mình ra khỏi tay tử thần. Khi tỉnh lại, chỉ còn một cơn gió nhẹ.']),p,ctx);
+  }else if(out==='dead'){
+    text=fill(pick(def.dead||def.bad),p,ctx);
+  }else{
+    text=fill(pick(def[out]||def.mixed||def.bad),p,ctx);
+  }
+  const entry={ch:story.ch,day:G.day,beat,title:fill(pick(def.title),p,ctx),text,tone,icon:out==='saved'?OUTCOME_ICON.saved:(out==='dead'?OUTCOME_ICON.dead:def.icon),place:ctx.place};
+  story.chapters.push(entry);
+  story.nudged=false;story.warned=false;
+  say(`📖 ${text}`);
+  remember(p,text);
+  if(out==='dead'){
+    story.status='dead';story.endDay=G.day;story.ending='Ngã xuống ngoài đời';
+    killOff(story,p,`${g.name} · ${entry.title}`,ctx.place);
+    return;
+  }
+  applyEffects(story,p,beat,out);
+  story.ch++;
+  story.due=G.day+ri(7,16)+(out==='bad'?4:0);
+}
+function finish(story,p){
+  const G=window.G;
+  const g=GBY[story.genre];
+  const place=pick(PLACE);
+  let r=rnd()*100;
+  const leaveBias=story.genre==='laptong'?55:10;
+  let type;
+  if(story.score<2)type=r<70?'ve':'di';
+  else if(r<leaveBias)type='lap';
+  else if(r<leaveBias+6)type='an';
+  else if(r<leaveBias+6+12)type='di';
+  else type='ve';
+  const E=ENDS[type];
+  const text=fill(pick(E.text),p,{place});
+  story.chapters.push({ch:story.ch,day:G.day,beat:'ket',title:E.label,text,tone:'great',icon:BEAT.ket.icon,place});
+  story.status='done';story.endDay=G.day;story.ending=E.label;
+  p.mainAway=false;p.missionActive=false;
+  p.mainDone=(p.mainDone||0)+1;
+  if(!Array.isArray(p.mainTitles))p.mainTitles=[];
+  if(story.score>=3&&!p.mainTitles.includes(g.ep))p.mainTitles.push(g.ep);
+  say(`📖 ${text}`);
+  remember(p,text);
+  G.prestige=cl((Number(G.prestige)||0)+(story.score>=6?2:1));
+  if(type==='ve'){
+    G.morale=cl((Number(G.morale)||0)+2);
+    G.people.forEach(q=>{if(q!==p&&q.alive!==false&&relVal(p.id,q.id)>20)mood(q,3)});
+    mood(p,5);
+    say(`🏮 Cả sơn môn ra đón ${p.name} trở về. Hành trình «${g.name}» khép lại${p.mainTitles.includes(g.ep)?`, người ta bắt đầu gọi ${p.name} là "${g.ep}"`:''}.`);
+  }else{
+    const gift=ri(30,100);G.stones=(Number(G.stones)||0)+gift;
+    p.alive=false;p.departed=true;p.departReason=E.label;
+    say(`🍃 ${p.name} không trở lại sơn môn (${E.label.toLowerCase()}). Để lại ${gift} linh thạch và lời cảm ơn.`);
+    G.people.forEach(q=>{if(q!==p&&q.alive!==false&&relVal(p.id,q.id)>35)mood(q,-4)});
+  }
+  if(p.seed)p.seed.fate=Math.min(99,(p.seed.fate||0)+Math.max(0,story.score));
+}
+
+/* ---------- Biến cố ngoại giới cho đệ tử đi xa (không phải main) ---------- */
+function outsideTick(p){
+  const ms=S();
+  if(p.alive===false||p.mainAway||p.expedition)return;
+  if(typeof window.isAwayFromSect!=='function'||!window.isAwayFromSect(p))return;
+  if(rnd()>.02)return;
+  const roll=rnd();
+  if(roll<.55){
+    mood(p,4);
+    const gift=ri(5,20);window.G.stones=(Number(window.G.stones)||0)+gift;
+    say(`🌤️ ${p.name} gặp người tốt trên đường, được giúp đỡ và quý nhân mừng tặng chút quà (${gift} linh thạch).`);
+  }else if(roll<.78){
+    mood(p,-6);
+    say(`🩹 ${p.name} bị ${pick(FOE)} chặn đường ngoài sơn môn, bị thương nhẹ nhưng thoát được.`);
+  }else{
+    let pd=.3*ms.cruel*Math.max(.35,1.2-realmIdx(p)/30);
+    if(rnd()<pd){
+      const place=pick(PLACE);
+      p.mainAway=false;
+      killOff(null,p,`Biến cố ngoài sơn môn`,place);
+      say(`💀 ${p.name} bị ${pick(FOE)} phục kích ở ${place}, không kịp báo tin về sơn môn.`);
+    }else{
+      mood(p,-3);
+      say(`😰 ${p.name} suýt mất mạng ngoài sơn môn nhưng vẫn kịp thoát thân.`);
+    }
+  }
+}
+
+/* ---------- Diễn tiến theo ngày ---------- */
+function stepDay(){
+  const G=window.G,ms=S();
+  /* khởi tạo hạt giống nếu module v1200 có mặt */
+  if(G.day>=ms.nextPick){tryPick();ms.nextPick=G.day+ri(10,24)}
+  ms.stories.filter(s=>s.status==='active').forEach(s=>{
+    const p=person(s.pid);
+    if(!p||p.alive===false){
+      s.status=p&&p.dead?'dead':'left';s.endDay=G.day;s.ending=s.status==='dead'?'Ngã xuống':'Rời đi';return;
+    }
+    p.mainAway=true;p.missionActive=true;
+    const beat=s.beats[s.ch];
+    if(!s.warned&&BEAT[beat]&&BEAT[beat].lethal>=.2&&G.day>=s.due-2){
+      s.warned=true;
+      say(`🔮 Thiên cơ báo: ${p.name} sắp đứng trước một nguy cơ lớn. Chưởng môn có thể ngầm giúp, nếu muốn.`);
+      toast(`🔮 ${p.name} sắp gặp nguy. Xem tab "📖 Truyện".`);
+    }
+    if(G.day>=s.due)resolve(s,p);
+  });
+  /* đệ tử đi xa bình thường */
+  G.people.forEach(p=>{try{outsideTick(p)}catch(e){}});
+  ms.stories=ms.stories.filter((s,i)=>s.status==='active'||i<40);
+}
+let lastG=null,lastDay=null,busy=false;
+function poll(){
+  if(!okG()||busy)return;
+  const G=window.G;
+  if(lastG!==G){lastG=G;lastDay=G.day;S()}
+  const d=(G.day||0)-lastDay;
+  if(d<=0){if(d<0)lastDay=G.day;
+    /* giữ cờ vắng mặt dù hệ thống khác dọn dẹp */
+    S().stories.forEach(s=>{if(s.status==='active'){const p=person(s.pid);if(p&&p.alive!==false){p.mainAway=true;p.missionActive=true}}});
+    return;
+  }
+  busy=true;
+  const realDay=G.day;
+  try{
+    const from=Math.max(lastDay+1,realDay-120);
+    for(let day=from;day<=realDay;day++){G.day=day;stepDay()}
+  }catch(e){}
+  G.day=realDay;
+  lastDay=realDay;
+  busy=false;
+  try{if(G.tab==='mainstory'&&typeof window.render==='function')window.render()}catch(e){}
+}
+setInterval(()=>{try{poll()}catch(e){busy=false}},700);
+
+/* ---------- Hành động của chưởng môn ---------- */
+const NUDGE_COST=30;
+window.__ms={
+  nudge(id){
+    const s=S().stories.find(x=>x.id===id&&x.status==='active');if(!s)return;
+    if(s.nudged)return toast('Đã ngầm giúp chặng này rồi.');
+    if((Number(window.G.stones)||0)<NUDGE_COST)return toast('Không đủ linh thạch để ngầm giúp.');
+    if(s.beats[s.ch]==='ket')return toast('Hành trình đã tới trang cuối.');
+    window.G.stones-=NUDGE_COST;s.nudged=true;
+    toast('Một luồng khí vô hình lặng lẽ theo chân.');
+    if(typeof window.render==='function')window.render();
+  },
+  recall(id){
+    const s=S().stories.find(x=>x.id===id&&x.status==='active');if(!s)return;
+    if(!confirm('Triệu hồi người này về sơn môn? Truyện sẽ dừng lại ở đây.'))return;
+    const p=person(s.pid);
+    s.status='recalled';s.endDay=window.G.day;s.ending='Được triệu hồi';
+    if(p){p.mainAway=false;p.missionActive=false;mood(p,2);remember(p,'Được chưởng môn gọi về giữa chừng hành trình.');
+      say(`📯 ${p.name} được triệu hồi về sơn môn giữa chừng hành trình «${GBY[s.genre].name}».`)}
+    if(typeof window.render==='function')window.render();
+  },
+  cruel(v){S().cruel=v;if(typeof window.render==='function')window.render()},
+  force(){tryPick();if(typeof window.render==='function')window.render()}
+};
+/* tương thích: coi người đang ở ngoài theo truyện là "đang đi xa" */
+(function(){
+  const base=window.isAwayFromSect;
+  if(typeof base!=='function'||base.__v1300)return;
+  const w=function(p){return !!(p&&p.mainAway)||base.apply(this,arguments)};
+  w.__v1300=true;window.isAwayFromSect=w;
+})();
+
+/* ---------- Giao diện ---------- */
+function starStr(t){return '★'.repeat(t)+'☆'.repeat(3-t)}
+function daysLeft(s){return Math.max(0,s.due-window.G.day)}
+function storyCard(s){
+  const g=GBY[s.genre];if(!g)return '';
+  const p=person(s.pid);
+  const total=s.beats.length;
+  const active=s.status==='active';
+  const next=active?BEAT[s.beats[s.ch]]:null;
+  const chs=s.chapters.slice().reverse().map(c=>`<div class="ms-ch ${esc(c.tone)}"><b>${esc(c.icon||'')} Chương ${c.ch+1} · ${esc(c.title)}</b><small>Ngày ${c.day}${c.place?` · ${esc(c.place)}`:''}</small>${esc(c.text)}</div>`).join('');
+  let status;
+  if(active)status=`<span class="ms-pill">Đang diễn ra</span> Chặng kế tiếp: ${esc(next?next.icon:'')} khoảng <b>${daysLeft(s)}</b> ngày nữa${s.nudged?' · <span class="ms-star">đã ngầm giúp</span>':''}`;
+  else status=`<span class="ms-pill">${esc(s.ending||'Đã khép lại')}</span> Kết thúc ngày ${s.endDay||'?'}`;
+  const acts=active?`<div class="ms-acts"><button class="btn gold" ${s.nudged?'disabled':''} onclick="__ms.nudge(${s.id})">🌙 Ngầm giúp (${NUDGE_COST} linh thạch)</button><button class="btn" onclick="__ms.recall(${s.id})">📯 Triệu hồi về</button></div>`:'';
+  const realm=p?esc(p.realm||''):'';
+  return `<article class="ms-card"><h3>${esc(s.name)} · ${esc(g.name)}</h3><div class="ms-sub">${realm} · chương ${Math.min(s.chapters.length,total)}/${total} · điểm truyện ${s.score}</div><div>${status}</div>${acts}<details ${active?'open':''} style="margin-top:8px"><summary class="muted" style="cursor:pointer">Diễn biến</summary>${chs}</details></article>`;
+}
+function view(){
+  const G=window.G,ms=S();
+  const active=ms.stories.filter(s=>s.status==='active');
+  const closed=ms.stories.filter(s=>s.status!=='active');
+  const cr=ms.cruel;
+  const btn=(v,l)=>`<button class="btn ${Math.abs(cr-v)<.01?'on':''}" onclick="__ms.cruel(${v})">${l}</button>`;
+  /* ứng viên khí vận */
+  const people=G.people.filter(p=>p.alive!==false&&!p.mainAway).map(p=>({p,fate:fateOf(p),f:p.seed&&p.seed.fortune}))
+    .sort((a,b)=>b.fate-a.fate).slice(0,6);
+  const cand=people.map(({p,fate,f})=>{
+    const t=f?f.tier:0;
+    const bloom=f&&t>0&&!f.bloomed&&Number.isFinite(f.bloomAt)&&G.day>=f.bloomAt;
+    return `<div class="ms-mini"><b>${esc(p.name)}</b> <span class="ms-star">${starStr(t)}</span><br>${t===0?'Cuộc đời bình thường':bloom?'Cơ duyên đang chín, sắp nở':'Cơ duyên chưa nở'}${(p.mainTitles||[]).length?`<br>📖 ${esc(p.mainTitles.join(', '))}`:''}</div>`;
+  }).join('')||'<div class="muted">Chưa có ai.</div>';
+  const fallen=ms.fallen.map(f=>`<div class="ms-mini"><b>${esc(f.name)}</b> · ngày ${f.day}<br><span class="ms-bad">${esc(f.cause)}</span>${f.place?` · ${esc(f.place)}`:''}<br><span class="muted">${esc(f.realm||'')}</span></div>`).join('')||'<div class="muted">Chưa có ai ngã xuống.</div>';
+  return `<section class="panel"><div class="section-head"><div><h2>📖 Truyện Thiên Mệnh</h2><span class="muted">Bên trong sơn môn hòa nhã; bên ngoài, mỗi người có thể thành nhân vật chính của một bộ truyện riêng, và cũng có thể ngã xuống. Ta chỉ ngồi xem, hoặc lặng lẽ ngầm giúp.</span></div></div>
+  <div class="ms-bar"><span class="muted">Mức khốc liệt ngoài đời:</span>${btn(.4,'Nhẹ')}${btn(1,'Vừa')}${btn(1.7,'Khốc liệt')}</div>
+  <h3 style="margin:10px 0 8px">Đang diễn ra</h3>
+  ${active.length?active.map(storyCard).join(''):'<div class="muted" style="margin-bottom:10px">Chưa có truyện nào. Thiên cơ sẽ chọn người khi thời điểm chín muồi.</div>'}
+  <h3 style="margin:14px 0 8px">Khí vận trong sơn môn</h3><div class="ms-grid">${cand}</div>
+  ${closed.length?`<h3 style="margin:16px 0 8px">Đã khép lại</h3>${closed.slice(0,12).map(storyCard).join('')}`:''}
+  <h3 style="margin:16px 0 8px">🕯️ Đài tưởng niệm</h3><div class="ms-grid">${fallen}</div></section>`;
+}
+
+/* ---------- Gắn vào render + menu ---------- */
+function hookRender(){
+  const base=window.render;
+  if(typeof base!=='function'||base.__v1300)return;
+  const w=function(){
+    if(window.G&&window.G.tab==='mainstory'){
+      try{if(typeof window.stats==='function')window.stats()}catch(e){}
+      document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab==='mainstory'));
+      const m=document.getElementById('main');
+      if(m){try{m.innerHTML=view();try{window.renderRecent()}catch(e){};return}catch(e){}}
+    }
+    return base.apply(this,arguments);
+  };
+  w.__v1300=true;window.render=w;
+}
+function ensureNav(){
+  const nav=document.querySelector('.nav');
+  if(!nav||nav.querySelector('[data-tab="mainstory"]'))return;
+  const b=document.createElement('button');b.dataset.tab='mainstory';b.textContent='📖 Truyện';
+  b.addEventListener('click',()=>{if(typeof window.setTab==='function')window.setTab('mainstory')});
+  const ref=nav.querySelector('[data-tab="outside"]');
+  try{if(ref&&ref.parentNode)ref.parentNode.insertBefore(b,ref);else nav.appendChild(b)}catch(e){nav.appendChild(b)}
+}
+hookRender();
+setInterval(()=>{try{ensureNav();hookRender()}catch(e){}},800);
+
+/* ---------- Thẻ trong hồ sơ ---------- */
+function profileCard(p){
+  const ms=S();
+  const mine=ms.stories.filter(s=>s.pid===p.id);
+  if(!mine.length&&!(p.mainTitles||[]).length)return '';
+  const cur=mine.find(s=>s.status==='active');
+  const done=mine.filter(s=>s.status==='done').length;
+  const titles=(p.mainTitles||[]).map(t=>`<span class="ms-pill">${esc(t)}</span>`).join('');
+  return `<h3>📖 Truyện</h3><div>${titles||'<span class="muted">Chưa có danh hiệu</span>'}</div>${cur?`<div style="margin-top:4px">Đang đi trong truyện «${esc(GBY[cur.genre].name)}», chặng ${cur.ch}/${cur.beats.length}.</div>`:''}${done?`<div class="muted" style="margin-top:4px">Đã hoàn thành ${done} hành trình.</div>`:''}`;
+}
+function wrapProfile(){
+  const base=window.profile;
+  if(typeof base!=='function'||base.__v1300)return;
+  const w=function(id){
+    const r=base.apply(this,arguments);
+    try{
+      const p=window.G.people.find(x=>x.id===id);
+      const modal=document.getElementById('modal');
+      if(p&&modal){
+        const old=modal.querySelector('#v1300-card');if(old)old.remove();
+        const html=profileCard(p);
+        if(html){
+          const card=document.createElement('div');card.className='behavior-card';card.id='v1300-card';card.innerHTML=html;
+          const actions=modal.querySelector('.actions');
+          if(actions&&actions.parentNode)actions.parentNode.insertBefore(card,actions);else modal.appendChild(card);
+        }
+      }
+    }catch(e){}
+    return r;
+  };
+  w.__v1300=true;w.__v1200=true;
+  window.profile=w;
+}
+wrapProfile();
+setInterval(()=>{try{wrapProfile()}catch(e){}},2500);
+})();
+</script>

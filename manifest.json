@@ -1,0 +1,23 @@
+{
+  "name": "Tọa Khán Vân Khởi",
+  "short_name": "Tọa Khán Vân Khởi",
+  "description": "Lặng lẽ tu luyện, quan sát nhân duyên và thiên hạ.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0c1118",
+  "theme_color": "#0c1118",
+  "icons": [
+    {
+      "src": "assets/ui/intro.webp",
+      "sizes": "192x192",
+      "type": "image/webp",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/ui/1",
+      "sizes": "512x512",
+      "type": "image/webp",
+      "purpose": "any maskable"
+    }
+  ]
+}
